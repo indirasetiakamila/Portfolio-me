@@ -1,0 +1,21 @@
+{
+  "name": "portfolio-me",
+  "main": "src/server/index.js",
+  // Tampilan dibangun otomatis setiap kali deploy
+  "build": { "command": "npm run build" },
+  "compatibility_date": "2026-11-01",
+  // Database dan penyimpanan foto dibuat otomatis waktu pertama kali deploy, jadi tidak perlu id di sini
+  "durable_objects": { "bindings": [{ "name": "DATA", "class_name": "Data" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Data"] }],
+  "kv_namespaces": [{ "binding": "MEDIA" }],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/", "/index.html", "/kelola", "/api/*", "/media/*"],
+  },
+  "observability": { "enabled": true },
+  // Alamat workers.dev dinyalakan supaya bisa dites sebelum domain dipasang
+  "workers_dev": true,
+  // ADMIN_EMAILS, RESEND_API_KEY, dan MAIL_FROM diisi sebagai Secret di Cloudflare, jangan ditulis di sini
+  "keep_vars": true,
+}

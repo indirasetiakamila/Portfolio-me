@@ -1,0 +1,745 @@
+{
+ "v": 2,
+ "rev": 5,
+ "owner": "Your name",
+ "tagline": "Things I design, build and sell",
+ "sample": true,
+ "palette": "oxblood",
+ "rooms": [
+  {
+   "id": "r1",
+   "name": "Selected work",
+   "layout": "gallery",
+   "wall": "light",
+   "items": [
+    {
+     "id": "i1",
+     "type": "picture",
+     "title": "Pagi",
+     "kind": "Mobile app",
+     "year": "2026",
+     "price": "",
+     "form": "book",
+     "art": "habit",
+     "image": "",
+     "images": [],
+     "text": "A morning-routine app that shows one small task at a time. The sun climbs the screen as you finish your list, so progress is something you see rather than count.",
+     "facts": [
+      "Product design and prototype",
+      "Tested with five people",
+      "iOS and Android"
+     ],
+     "links": [],
+     "font": "book",
+     "tools": [
+      {
+       "name": "Figma",
+       "image": ""
+      },
+      {
+       "name": "React Native",
+       "image": ""
+      },
+      {
+       "name": "Notion",
+       "image": ""
+      }
+     ],
+     "story": [
+      {
+       "t": "p",
+       "c": [
+        "Dear visitor,"
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        "This is a sample letter. Turn any piece over and you can tell the longer story here: ",
+        [
+         "why you made it",
+         "b"
+        ],
+        ", what it means, and how it went."
+       ]
+      },
+      {
+       "t": "h2",
+       "c": [
+        "The problem"
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        "Morning lists are long, and long lists make people close the app. We wanted something that felt like the sun coming up, not like homework."
+       ]
+      },
+      {
+       "t": "h2",
+       "c": [
+        "What we did"
+       ]
+      },
+      {
+       "t": "ol",
+       "l": [
+        [
+         "Talked to people about their mornings"
+        ],
+        [
+         "Drew the sun before we drew any buttons"
+        ],
+        [
+         "Cut the list to one task at a time"
+        ]
+       ]
+      },
+      {
+       "t": "quote",
+       "c": [
+        "Progress should be something you see, not something you count."
+       ]
+      },
+      {
+       "t": "h2",
+       "c": [
+        "Proof"
+       ]
+      },
+      {
+       "t": "p",
+       "c": [
+        "Put your numbers, screenshots and links here. Photos can go anywhere in the text."
+       ]
+      },
+      {
+       "t": "note",
+       "c": [
+        "What I would do differently: test with real users one week earlier."
+       ]
+      }
+     ]
+    },
+    {
+     "id": "i2",
+     "type": "picture",
+     "title": "Kopi Senja",
+     "kind": "Brand identity",
+     "year": "2026",
+     "price": "",
+     "form": "book",
+     "art": "cafe",
+     "image": "",
+     "images": [],
+     "text": "Name, cup and signage for a coffee stall that only opens at dusk. The low sun became the logo, the lid and the opening-hours sign.",
+     "facts": [
+      "Logo and packaging",
+      "Menu and signs",
+      "Print-ready files"
+     ],
+     "links": []
+    },
+    {
+     "id": "i3",
+     "type": "picture",
+     "title": "Nine by Nine",
+     "kind": "Book design",
+     "year": "2025",
+     "price": "",
+     "form": "book",
+     "art": "sudoku",
+     "image": "",
+     "images": [],
+     "text": "The layout behind the Sudoku book in the shop: wide margins for pencil notes, one puzzle to a page, and paper that takes an eraser well.",
+     "facts": [
+      "Page layout",
+      "Cover design",
+      "Puzzle checking"
+     ],
+     "links": []
+    },
+    {
+     "id": "i4",
+     "type": "picture",
+     "title": "Pasar Map",
+     "kind": "Website",
+     "year": "2025",
+     "price": "",
+     "form": "book",
+     "art": "map",
+     "image": "",
+     "images": [],
+     "text": "A walking map of a traditional market, stall by stall. Search for an ingredient and it draws the shortest way through the aisles.",
+     "facts": [
+      "Research and interface",
+      "Front-end build",
+      "Works offline"
+     ],
+     "links": []
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "The reading room",
+   "layout": "lounge",
+   "wall": "red",
+   "items": [
+    {
+     "id": "i12",
+     "type": "picture",
+     "title": "About me",
+     "kind": "Who made all this",
+     "year": "",
+     "price": "",
+     "form": "book",
+     "art": "about",
+     "image": "",
+     "images": [],
+     "text": "A place for your story: who you are, what you like making and what you are working on now.",
+     "facts": [
+      "Where you are based",
+      "What you do best",
+      "What you are looking for"
+     ],
+     "links": []
+    },
+    {
+     "id": "i13",
+     "type": "picture",
+     "title": "Say hello",
+     "kind": "Contact",
+     "year": "",
+     "price": "",
+     "form": "book",
+     "art": "hello",
+     "image": "",
+     "images": [],
+     "text": "Add your email or social links here so visitors can reach you.",
+     "facts": [],
+     "links": []
+    }
+   ],
+   "from": "r1",
+   "dir": "left"
+  },
+  {
+   "id": "r3",
+   "name": "The garden",
+   "layout": "garden",
+   "wall": "light",
+   "items": [
+    {
+     "id": "i5",
+     "type": "picture",
+     "title": "Rak",
+     "kind": "Physical product",
+     "year": "2024",
+     "price": "",
+     "form": "book",
+     "art": "shelf",
+     "image": "",
+     "images": [],
+     "text": "A small shelf that slots together without screws. Four boards, no tools, and it packs flat enough to post.",
+     "facts": [
+      "Prototypes in plywood",
+      "Assembly guide",
+      "Flat-pack box"
+     ],
+     "links": []
+    },
+    {
+     "id": "i6",
+     "type": "picture",
+     "title": "Tenang",
+     "kind": "Sound app",
+     "year": "2024",
+     "price": "",
+     "form": "book",
+     "art": "sound",
+     "image": "",
+     "images": [],
+     "text": "Layered rain, fan and street sounds for people who cannot sleep in a quiet room. Each layer is one ring you pull wider or tighter.",
+     "facts": [
+      "Interaction design",
+      "Sound mixing",
+      "Web prototype"
+     ],
+     "links": []
+    }
+   ],
+   "from": "r1",
+   "dir": "right"
+  },
+  {
+   "id": "r4",
+   "name": "The shop",
+   "layout": "shop",
+   "wall": "red",
+   "items": [
+    {
+     "id": "i7",
+     "type": "object",
+     "title": "Nine by Nine",
+     "kind": "Sudoku book",
+     "year": "",
+     "price": "Rp 89.000",
+     "form": "book",
+     "art": "sudokuCover",
+     "image": "",
+     "images": [],
+     "text": "A Sudoku book that starts gently and ends properly hard. One puzzle to a page, with room in the margin for your notes.",
+     "facts": [
+      "120 puzzles in four levels",
+      "Answers at the back",
+      "Paperback, A5"
+     ],
+     "links": []
+    },
+    {
+     "id": "bundle1",
+     "type": "object",
+     "title": "Puzzle night bundle",
+     "kind": "Two books together",
+     "year": "",
+     "price": "Rp 149.000",
+     "form": "bundle",
+     "art": "",
+     "image": "",
+     "images": [],
+     "text": "The Sudoku book and the maze book in one order, for a quiet evening with someone.",
+     "facts": [
+      "Both paperbacks",
+      "Wrapped as a gift"
+     ],
+     "links": [],
+     "was": "Rp 168.000",
+     "bundle": [
+      "i7",
+      "i10"
+     ]
+    },
+    {
+     "id": "i8",
+     "type": "object",
+     "title": "Slow Week",
+     "kind": "Undated planner",
+     "year": "",
+     "price": "Rp 115.000",
+     "form": "book",
+     "art": "planner",
+     "image": "",
+     "images": [],
+     "text": "A weekly planner with space for only three things a day. Undated, so a skipped week wastes nothing.",
+     "facts": [
+      "52 weeks",
+      "Lies flat when open",
+      "Hardcover, A5"
+     ],
+     "links": []
+    },
+    {
+     "id": "i9",
+     "type": "object",
+     "title": "Uang Rapi",
+     "kind": "Budget template",
+     "year": "",
+     "price": "Rp 49.000",
+     "form": "tablet",
+     "art": "budget",
+     "image": "",
+     "images": [],
+     "text": "A spreadsheet that sorts a month of spending into five envelopes and tells you what is left in each.",
+     "facts": [
+      "Digital download",
+      "Works in Excel and Google Sheets",
+      "Short setup guide"
+     ],
+     "links": []
+    },
+    {
+     "id": "i10",
+     "type": "object",
+     "title": "Maze Garden",
+     "kind": "Puzzle book",
+     "year": "",
+     "price": "Rp 79.000",
+     "form": "book",
+     "art": "maze",
+     "image": "",
+     "images": [],
+     "text": "Mazes drawn as gardens, from a small courtyard to a palace ground. Good for children and tired adults.",
+     "facts": [
+      "60 mazes",
+      "Ages seven and up",
+      "Paperback, square"
+     ],
+     "links": []
+    },
+    {
+     "id": "i11",
+     "type": "object",
+     "title": "Warm Icons",
+     "kind": "Icon set",
+     "year": "",
+     "price": "Rp 65.000",
+     "form": "tablet",
+     "art": "icons",
+     "image": "",
+     "images": [],
+     "text": "A family of rounded icons for small shops and personal sites, drawn on one grid so they sit well together.",
+     "facts": [
+      "80 icons",
+      "SVG and PNG",
+      "Personal and commercial use"
+     ],
+     "links": []
+    }
+   ],
+   "from": "r1",
+   "dir": "ahead"
+  },
+  {
+   "id": "r5",
+   "name": "The café",
+   "layout": "cafe",
+   "wall": "clay",
+   "items": [],
+   "from": "r3",
+   "dir": "ahead"
+  },
+  {
+   "id": "r6",
+   "name": "The cinema",
+   "layout": "cinema",
+   "wall": "ink",
+   "items": [],
+   "from": "r2",
+   "dir": "ahead"
+  },
+  {
+   "id": "r7",
+   "name": "Photo studio",
+   "layout": "studio",
+   "wall": "light",
+   "items": [],
+   "from": "r5",
+   "dir": "left"
+  },
+  {
+   "id": "r8",
+   "name": "Restroom",
+   "layout": "restroom",
+   "wall": "light",
+   "items": [],
+   "from": "r5",
+   "dir": "right"
+  }
+ ],
+ "books": [
+  {
+   "id": "b1",
+   "title": "A Quiet Kind of Focus",
+   "author": "Sample author",
+   "rating": 4.5,
+   "color": 0,
+   "fit": "Anyone who opens ten tabs before breakfast",
+   "done": "March 2026",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": [
+    {
+     "t": "p",
+     "c": [
+      "This is a sample book with sample notes, so you can see what your own pages can look like. ",
+      [
+       "Highlight the lines you want to remember",
+       "1"
+      ],
+      ", then write what they mean to you."
+     ]
+    },
+    {
+     "t": "h2",
+     "c": [
+      "The short version"
+     ]
+    },
+    {
+     "t": "p",
+     "c": [
+      "Attention works like a room. If everything is on the table, nothing gets used. The book is about ",
+      [
+       "clearing the table first",
+       "b"
+      ],
+      " and only then choosing what to do."
+     ]
+    },
+    {
+     "t": "quote",
+     "c": [
+      "You do not find focus. You make room for it."
+     ]
+    },
+    {
+     "t": "h3",
+     "c": [
+      "Key points"
+     ]
+    },
+    {
+     "t": "key",
+     "c": [
+      "Protect the first hour. Nobody else gets it."
+     ]
+    },
+    {
+     "t": "key",
+     "c": [
+      "One task, one place, one timer."
+     ]
+    },
+    {
+     "t": "key",
+     "c": [
+      "Rest is part of the work, so plan it too."
+     ]
+    },
+    {
+     "t": "h2",
+     "c": [
+      "My mind map"
+     ]
+    },
+    {
+     "t": "img",
+     "src": "art:mind",
+     "cap": "Everything from the book on one page."
+    },
+    {
+     "t": "note",
+     "c": [
+      "Note to self: try the one-hour rule for two weeks, then come back and update this page."
+     ]
+    },
+    {
+     "t": "h3",
+     "c": [
+      "Who should read it"
+     ]
+    },
+    {
+     "t": "ul",
+     "l": [
+      [
+       "People who work from home"
+      ],
+      [
+       "Students in exam season"
+      ],
+      [
+       "Not for you if you want a strict system"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b2",
+   "title": "Rooms We Carry",
+   "author": "Sample author",
+   "rating": 5,
+   "color": 1,
+   "fit": "People moving to a new city",
+   "done": "January 2026",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": [
+    {
+     "t": "p",
+     "c": [
+      "A sample novel. Write your review here."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "b3",
+   "title": "Salt and Small Boats",
+   "author": "Sample author",
+   "rating": 4,
+   "color": 7,
+   "fit": "Slow weekend reading",
+   "done": "November 2025",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": []
+  },
+  {
+   "id": "b4",
+   "title": "Asking Better Questions",
+   "author": "Sample author",
+   "rating": 4.5,
+   "color": 3,
+   "fit": "New product managers",
+   "done": "October 2025",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": []
+  },
+  {
+   "id": "b5",
+   "title": "The Paper Garden",
+   "author": "Sample author",
+   "rating": 3.5,
+   "color": 5,
+   "fit": "Gift for a friend who draws",
+   "done": "August 2025",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": []
+  },
+  {
+   "id": "b6",
+   "title": "Ten Honest Years",
+   "author": "Sample author",
+   "rating": 4,
+   "color": 2,
+   "fit": "Anyone starting a business",
+   "done": "June 2025",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": []
+  },
+  {
+   "id": "b7",
+   "title": "Kopi, Hujan, dan Kamu",
+   "author": "Sample author",
+   "rating": 4,
+   "color": 4,
+   "fit": "Rainy evenings",
+   "done": "April 2025",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": []
+  },
+  {
+   "id": "b8",
+   "title": "Simple Numbers",
+   "author": "Sample author",
+   "rating": 3,
+   "color": 6,
+   "fit": "People scared of spreadsheets",
+   "done": "February 2025",
+   "image": "",
+   "images": [],
+   "font": "book",
+   "story": []
+  }
+ ],
+ "films": [
+  {
+   "id": "f1",
+   "title": "Rain on Jalan Ijen",
+   "author": "Sample director",
+   "done": "2024",
+   "rating": 4.5,
+   "fit": "on a rainy evening with warm tea",
+   "watch": "",
+   "trailer": "",
+   "color": 7,
+   "image": "",
+   "images": [],
+   "font": "clean",
+   "story": [
+    {
+     "t": "p",
+     "c": [
+      "A sample film with a sample review. Write why you love it, and who should watch it with you."
+     ]
+    },
+    {
+     "t": "quote",
+     "c": [
+      "Some streets remember you better than people do."
+     ]
+    },
+    {
+     "t": "key",
+     "c": [
+      "Watch it for the last ten minutes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "f2",
+   "title": "The Lighthouse Baker",
+   "author": "Sample director",
+   "done": "2023",
+   "rating": 5,
+   "fit": "when you are hungry and a little sad",
+   "watch": "",
+   "trailer": "",
+   "color": 3,
+   "image": "",
+   "images": [],
+   "font": "clean",
+   "story": []
+  },
+  {
+   "id": "f3",
+   "title": "Nine Empty Squares",
+   "author": "Sample director",
+   "done": "2025",
+   "rating": 4,
+   "fit": "with someone who likes puzzles",
+   "watch": "",
+   "trailer": "",
+   "color": 0,
+   "image": "",
+   "images": [],
+   "font": "clean",
+   "story": []
+  },
+  {
+   "id": "f4",
+   "title": "Bus to the Moon",
+   "author": "Sample director",
+   "done": "2021",
+   "rating": 4,
+   "fit": "with kids on a Sunday",
+   "watch": "",
+   "trailer": "",
+   "color": 1,
+   "image": "",
+   "images": [],
+   "font": "clean",
+   "story": []
+  },
+  {
+   "id": "f5",
+   "title": "Quiet Season",
+   "author": "Sample director",
+   "done": "2022",
+   "rating": 3.5,
+   "fit": "alone, with your phone away",
+   "watch": "",
+   "trailer": "",
+   "color": 5,
+   "image": "",
+   "images": [],
+   "font": "clean",
+   "story": []
+  }
+ ]
+}

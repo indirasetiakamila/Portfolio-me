@@ -1,0 +1,28 @@
+{
+  "name": "portfolio-me",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "vite build && wrangler dev",
+    "build": "vite build",
+    "deploy": "wrangler deploy",
+    "test": "vite build && node test/server.test.mjs",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "vite": "^8.4.6",
+    "wrangler": "^4.177.0"
+  }
+}

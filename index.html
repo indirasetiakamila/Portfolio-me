@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{TAGLINE}}">
+<meta property="og:title" content="{{TITLE}}"><meta property="og:description" content="{{TAGLINE}}"><meta property="og:type" content="website"><meta property="og:url" content="{{ORIGIN}}/"><meta property="og:image" content="{{ORIGIN}}/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#5b1a1e"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Figtree:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&display=swap">
+</head>
+<body>
+<canvas id="view" aria-label="3D museum. Use Next or the List view to reach every piece without walking."></canvas>
+<div id="veil"></div>
+<section id="door"><div>
+ <h1 id="owner">{{TITLE}}</h1><p id="tagline">{{TAGLINE}}</p>
+ <form id="enter"><input id="visitor" maxlength="24" autocomplete="off" aria-label="Your first name, optional" placeholder="Your first name (optional)"><button class="btn" id="go">Walk in</button></form>
+ <small id="sample" {{SAMPLE}}>Sample projects, products and prices for now.</small>
+</div></section>
+<header id="top" hidden><button id="brand"></button><nav><button id="toRooms" aria-expanded="false">Rooms</button><button id="toList" aria-expanded="false">List</button><button id="toEdit" aria-expanded="false" hidden>Edit</button></nav></header>
+<p id="hint" hidden></p>
+<div id="stick" hidden aria-hidden="true"><i></i></div>
+<button id="act" class="btn" hidden></button>
+<div id="acts"></div>
+<div id="tour" hidden><button id="prev">Back</button><span id="where" aria-live="polite"></span><button id="next">Next</button></div>
+<aside id="panel" hidden aria-label="Details"></aside>
+<div id="list" hidden><div></div></div>
+<div id="rooms" hidden></div>
+<div id="start" hidden></div>
+<div id="pop" hidden></div>
+<p id="say" role="status" hidden></p>
+<aside id="edit" hidden aria-label="Edit the museum"></aside>
+<section id="shelf" hidden aria-label="Bookshelf"><button class="x" id="sX" aria-label="Close">×</button><div class="sw2"><div id="sRows"></div><div id="sInfo" aria-live="polite"></div></div></section>
+<section id="read" hidden role="dialog" aria-label="Reading"></section>
+<section id="write" hidden aria-label="Writing"><header><b id="wTitle"></b><span id="wNote" role="status"></span><button class="btn" id="wDone">Done</button></header>
+ <div class="tools"><button data-b="p">Text</button><button data-b="h2">Heading</button><button data-b="h3">Subheading</button><i></i><button id="wB" aria-label="Bold"><b>B</b></button><button id="wI" aria-label="Italic"><em>I</em></button><button id="wU" aria-label="Underline"><u>U</u></button><button data-h="1" class="hl" style="--h:#fae096" aria-label="Yellow highlight">A</button><button data-h="2" class="hl" style="--h:#f6c4ba" aria-label="Rose highlight">A</button><button data-h="3" class="hl" style="--h:#d1dbb8" aria-label="Sage highlight">A</button><button data-h="0" class="hl no" aria-label="Remove highlight">A</button><button id="wLink">Link</button><i></i><button data-b="quote">Quote</button><button data-b="key">Key point</button><button data-b="note">Note</button><button data-b="ul">List</button><button data-b="ol">Numbers</button><i></i><label class="ph">Photo<input type="file" id="wPhoto" accept="image/*" multiple></label><button id="wHr">Divider</button><select id="wFont" aria-label="Font"><option value="clean">Clean</option><option value="book">Bookish</option><option value="type">Typewriter</option><option value="hand">Handwritten</option></select><i></i><button id="wUndo">Undo</button><button id="wRedo">Redo</button></div>
+ <form id="wLinkRow" hidden><input id="wUrl" inputmode="url" placeholder="Paste a link" aria-label="Link"><button class="btn">Add</button></form>
+ <div class="scr"><div id="wPage" class="prose" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Your text" data-ph="Write your notes here. Start a line with # for a heading, or > for a quote."></div></div></section>
+<div id="zoom" hidden><img id="zImg" alt=""><button id="zX" aria-label="Close">×</button><button id="zPrev" aria-label="Previous photo">‹</button><button id="zNext" aria-label="Next photo">›</button></div>
+<div id="login" hidden><div role="dialog" aria-label="Owner sign-in"><button class="x" id="loginX" aria-label="Close">×</button><h2>Owner sign-in</h2>
+ <form id="loginMail"><label>Your email<input id="email" type="email" required autocomplete="email"></label><button class="btn">Send me a code</button></form>
+ <form id="loginCode" hidden><label>6-digit code<input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label><button class="btn">Sign in</button><button type="button" class="again" id="again">Use another email</button></form>
+ <p id="loginNote" role="status"></p></div></div>
+<noscript><style>#door{display:none}</style><main>{{LIST}}</main></noscript>
+<script type="application/json" id="data">{{DATA}}</script>
+<script type="module" src="/src/client/main.js"></script>
+</body>
+</html>
