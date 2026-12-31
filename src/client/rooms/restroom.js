@@ -8,6 +8,7 @@ import { playNoise, playTone } from '../features/sound.js';
 import { addSpot } from '../features/spots.js';
 import { buildFlatRoom, prepareMaterials } from './shell.js';
 import { animate } from '../scene/animations.js';
+import { addMirror } from '../scene/mirror.js';
 import { addSeat } from '../scene/furniture.js';
 import {
   addBox,
@@ -196,7 +197,8 @@ export function buildRestroom(room, items) {
   addBox(0.5, 0.6, 3.3, materials.wood, X + 0.04, 0.52, cz);
   room.solids.push([X, cz, 0.65, 1.95]);
   const mi = addBox(0.04, 1.25, 3.3, materials.mirror, W - 0.05, 1.85, cz, 0);
-  const mg = makeGroup(W - 0.04, 1.85, cz, -Math.PI / 2);
+  addMirror(room, new THREE.PlaneGeometry(3.3, 1.25), W - 0.09, 1.85, cz, -Math.PI / 2);
+  const mg = makeGroup(W - 0.075, 1.85, cz, -Math.PI / 2);
   addGroup(mg, () => {
     for (const q of [-1, 1]) {
       addBox(3.42, 0.06, 0.07, materials.metal, 0, q * 0.65, 0);
@@ -210,6 +212,7 @@ export function buildRestroom(room, items) {
     z: cz,
     ry: -Math.PI / 2,
     label: 'Take a mirror selfie',
+    mirror: true,
     range: 1.5,
     pitch: 0,
     stand: 1.7,

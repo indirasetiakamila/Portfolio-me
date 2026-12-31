@@ -143,7 +143,16 @@ M.books = [
   },
 ];
 M.rooms[8].items[0].shop = { shopee: 'javascript:1', lynk: 'https://lynk.id/a', wa: '0812<b>' };
-M.films = [{ id: 'fm', title: 'Film', trailer: 'javascript:1', watch: 'https://contoh.id/f', rating: 9 }];
+M.films = [
+  {
+    id: 'fm',
+    title: 'Film',
+    text: 'Tentang hujan',
+    trailer: 'javascript:1',
+    watch: 'https://contoh.id/f',
+    rating: 9,
+  },
+];
 const s = await J('/api/museum', { c, method: 'PUT', data: { base: M.rev, museum: M } });
 t('simpan', s.s === 200, JSON.stringify(s.b));
 const N = await read();
@@ -183,6 +192,48 @@ t('nama aman di HTML', !(await (await f('/')).text()).includes('Tes </script>'))
 const script = /src="(\/assets\/[^"]+\.js)"/.exec(await (await f('/')).text())?.[1];
 t('berkas', script && (await f(script)).ok && (await f('/kelola')).ok);
 t('CSP', /script-src 'self'/.test((await f('/')).headers.get('content-security-policy')));
+t('deskripsi film', N.films[0].text === 'Tentang hujan' && N.social === true);
+// pengunjung yang sedang ada di museum
+const masuk = (origin) =>
+  new Promise((done) => {
+    const ws = new WebSocket('ws://127.0.0.1:8789/live', { headers: { origin } });
+    const pesan = [];
+    ws.onmessage = (m) => pesan.push(JSON.parse(m.data));
+    ws.onopen = () => done({ ws, pesan });
+    ws.onerror = () => done(null);
+  });
+const LOOK = { skin: 1, hair: 4, hairColor: 0, outfit: 1, color: 6 };
+t('asal lain ditolak', (await masuk('https://jahat.id')) === null);
+const [A, Z] = [await masuk(B), await masuk(B)];
+A.ws.send(JSON.stringify({ t: 'at', room: 'r1', x: 1, z: 1, yaw: 0 }));
+A.ws.send(JSON.stringify({ t: 'me', name: '<b>Rani</b>' + 'x'.repeat(40), look: { ...LOOK, hair: 99 } }));
+await sleep(300);
+Z.ws.send(JSON.stringify({ t: 'me', name: 'Budi', look: LOOK }));
+await sleep(300);
+t('saling kenal', Z.pesan[0]?.t === 'hello' && Z.pesan[0].people.length === 1 && A.pesan[1]?.name === 'Budi');
+t(
+  'nama dan tampilan dibersihkan',
+  /^bRani\/bx+$/.test(Z.pesan[0].people[0].name) &&
+    Z.pesan[0].people[0].name.length === 24 &&
+    Z.pesan[0].people[0].look.hair === 0,
+);
+Z.ws.send(JSON.stringify({ t: 'at', room: 'r2', x: 9999, z: 'a', yaw: 1, sit: 5, lain: 'x' }));
+Z.ws.send(JSON.stringify({ t: 'at', room: '<b>', x: 1, z: 1, yaw: 1 }));
+Z.ws.send(JSON.stringify({ t: 'wave' }));
+await sleep(300);
+const at = A.pesan.filter((m) => m.t === 'at');
+t(
+  'posisi',
+  at.length === 1 && at[0].x === 80 && at[0].z === 0 && at[0].sit === 1 && !at[0].lain,
+  JSON.stringify(at),
+);
+t('melambai', A.pesan.some((m) => m.t === 'wave') && !Z.pesan.some((m) => m.t === 'at'));
+Z.ws.close();
+await sleep(500);
+t('pergi', A.pesan.at(-1)?.t === 'leave', JSON.stringify(A.pesan));
+A.ws.send('x'.repeat(5000));
+await sleep(300);
+t('pesan terlalu panjang diputus', A.ws.readyState >= 2);
 await J('/api/auth/logout', { c, method: 'POST' });
 t('keluar', (await J('/api/me', { c })).b.owner === false);
 console.log(`${ok} lolos, ${bad} gagal`);

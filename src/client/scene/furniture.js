@@ -19,6 +19,7 @@ import {
   standardMaterial,
   wallMaterial,
 } from './kit.js';
+import { growTree } from './plants.js';
 
 export function addSeat(room, m, s) {
   const i = room.seats.push(s) - 1;
@@ -88,76 +89,10 @@ export function addSofa(room, x, z, ry, w, mat) {
     y: 1.14,
   });
 }
-export const leafGeometry = new THREE.SphereGeometry(1, 7, 5);
-export function addLeaves(n, k, x, y, z, rx, ry, big = 1) {
-  const m = new THREE.InstancedMesh(leafGeometry, materials.leaf, n);
-  const o = new THREE.Object3D();
-  for (let i = 0; i < n; i++) {
-    const a = i * 2.4;
-    const t = (i + 0.5) / n;
-    const u = 1 - 2 * t;
-    const q = Math.sqrt(1 - u * u) * (0.72 + (((i * 53) % 100) / 100) * 0.3);
-    o.position.set(x + Math.cos(a) * q * rx, y + u * ry, z + Math.sin(a) * q * rx);
-    o.rotation.set(a, a * 1.7, i);
-    o.scale.set(0.028 * k * big, 0.1 * k * big, 0.05 * k * big);
-    o.updateMatrix();
-    m.setMatrixAt(i, o.matrix);
-  }
-  m.castShadow = true;
-  state.parentGroup.add(m);
-}
-
-export function addPlant(room, x, z, k = 1) {
-  addCylinder(0.27 * k, 0.2 * k, 0.5 * k, materials.pot, x, 0.25 * k, z, 3, 28);
-  addCylinder(0.022, 0.035, 1.3 * k, materials.wood, x, 1 * k, z, 1, 8);
-  addLeaves(150, k, x, 1.62 * k, z, 0.48 * k, 0.5 * k);
-  addContactShadow(1.1 * k, 1.1 * k, x, z);
-  room.solids.push([x, z, 0.55, 0.55]);
-}
-
 export function addTree(room, x, z, h = 3.6, low) {
   addCylinder(0.95, 1, 0.42, materials.pot, x, 0.21, z);
   addCylinder(0.86, 0.86, 0.03, materials.wood, x, 0.41, z, 2);
-  if (low) {
-    for (const [a, b, c, q] of [
-      [0, 0.3, 0, 0.62],
-      [0.4, 0.1, 0.25, 0.42],
-      [-0.4, 0.12, -0.2, 0.42],
-      [0.05, 0.08, -0.45, 0.4],
-    ]) {
-      addLeaves(200, 1.2, x + a, 0.62 + b, z + c, q, q * 0.7);
-    }
-  } else {
-    const tr = addCylinder(0.07, 0.13, h * 0.62, materials.wood, x, 0.4 + h * 0.31, z, 1, 10);
-    tr.rotation.z = 0.04;
-    for (const [a, b, c] of [
-      [0.5, 0.4, 0.3],
-      [-0.5, 0.2, -0.35],
-      [0.1, 0.6, -0.4],
-    ]) {
-      const t = addCylinder(
-        0.03,
-        0.05,
-        1.1,
-        materials.wood,
-        x + a * 0.5,
-        h * 0.72 + b * 0.3,
-        z + c * 0.5,
-        1,
-        8,
-      );
-      t.rotation.set(c * 0.9, 0, -a * 0.9);
-    }
-    for (const [a, b, c, s] of [
-      [0, 0.35, 0, 1.1],
-      [0.75, 0, 0.4, 0.8],
-      [-0.75, -0.05, -0.35, 0.85],
-      [0.1, -0.1, -0.85, 0.7],
-      [-0.2, 0.1, 0.8, 0.7],
-    ]) {
-      addLeaves(230, 1.5, x + a, h * 0.9 + b, z + c, s, s * 0.72);
-    }
-  }
+  growTree(x, z, h, low);
   const b = addMesh(new THREE.TorusGeometry(1.28, 0.2, 10, 48), materials.wood, x, 0.42, z);
   b.rotation.x = Math.PI / 2;
   b.scale.z = 0.34;

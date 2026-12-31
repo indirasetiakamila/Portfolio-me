@@ -11,7 +11,8 @@ import {
   roomWallMaterial,
   wallSlots,
 } from './shell.js';
-import { addBench, addPlant } from '../scene/furniture.js';
+import { addBench } from '../scene/furniture.js';
+import { addPlant } from '../scene/plants.js';
 import { addBox, addMesh, materials, wallProfile } from '../scene/kit.js';
 import { addPiece } from '../scene/pieces.js';
 

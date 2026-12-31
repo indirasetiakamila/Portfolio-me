@@ -6,11 +6,10 @@ import { drawText, makeCanvas } from '../lib/canvas.js';
 import { DIRECTIONS } from '../museum/floorplan.js';
 import { addFloor, ceilingMaterial, roomWallMaterial } from './shell.js';
 import { DOOR_HALF_WIDTH, DOOR_RISE, DOOR_SPRING, WALL_THICKNESS } from '../scene/constants.js';
-import { addLeaves } from '../scene/furniture.js';
+import { growPlant } from '../scene/plants.js';
 import {
   addArchTrim,
   addBox,
-  addCylinder,
   addGlow,
   addGroup,
   addMesh,
@@ -139,9 +138,7 @@ export function buildHall(room) {
           addBox(3.4, 3.6, 0.08, materials.niche, 0, 1.8, -h - 0.32, 2);
           addGlow(3, 3.4, 0.26, 0, 1.9, -h - 0.27);
           addBox(3.2, 0.02, 0.6, materials.wood, 0, 0.012, -h, 2);
-          addCylinder(0.27, 0.2, 0.5, materials.pot, 0, 0.27, -h + 0.05, 3, 28);
-          addCylinder(0.022, 0.035, 1.2, materials.wood, 0, 1, -h + 0.05, 1, 8);
-          addLeaves(150, 1, 0, 1.62, -h + 0.05, 0.46, 0.48);
+          growPlant(0, -h + 0.12, 1.12, room.i + Math.round(s.a * 2));
         }
       });
     }

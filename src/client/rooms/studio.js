@@ -7,6 +7,7 @@ import { openPhotoBooth } from '../features/photobooth.js';
 import { addSpot } from '../features/spots.js';
 import { drawText, makeCanvas } from '../lib/canvas.js';
 import { buildFlatRoom } from './shell.js';
+import { addMirror } from '../scene/mirror.js';
 import { addBench } from '../scene/furniture.js';
 import {
   addBox,
@@ -100,6 +101,13 @@ export function buildStudio(room, items) {
         0.03,
         0,
       );
+      addMirror(
+        room,
+        new THREE.ShapeGeometry(new THREE.Shape(archPath(0.75, 1.25, 0.7).getPoints(40)), 40),
+        0,
+        0,
+        0.034,
+      );
       const o = new THREE.Shape(archPath(0.81, 1.27, 0.75).getPoints(40));
       const h = archPath(0.74, 1.25, 0.69);
       o.holes.push(h);
@@ -115,6 +123,7 @@ export function buildStudio(room, items) {
     z: bz,
     ry: -Math.PI / 2,
     label: 'Take a mirror selfie',
+    mirror: true,
     range: 1.9,
     stand: 1.9,
     pitch: 0,

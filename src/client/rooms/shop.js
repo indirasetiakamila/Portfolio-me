@@ -11,7 +11,8 @@ import {
   roomWallMaterial,
   wallSlots,
 } from './shell.js';
-import { addLeaves, addPendantLamp, addPlant } from '../scene/furniture.js';
+import { addPendantLamp } from '../scene/furniture.js';
+import { addLeaves, addPlant } from '../scene/plants.js';
 import { addBox, addCylinder, addMesh, materials, wallMaterial, wallProfile } from '../scene/kit.js';
 import { addPiece, addStand } from '../scene/pieces.js';
 
@@ -69,7 +70,7 @@ export function buildShop(room, items) {
         0.25 + Math.sin(i * 2.3) * 0.18;
     });
     addCylinder(0.075, 0.1, 0.2, materials.pot, 0.36, 0.745, z - 0.15, 3, 24);
-    addLeaves(26, 0.55, 0.36, 1, z - 0.15, 0.13, 0.14);
+    addLeaves(48, 0.6, 0.36, 1, z - 0.15, 0.13, 0.14);
   }
   for (const [x, y, d] of [
     [-0.55, 2.55, 0.2],

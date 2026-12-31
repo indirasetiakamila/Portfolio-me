@@ -1,6 +1,7 @@
 // Museum portfolio: isi museum, foto, dan login pemilik. Semua pengecekan akses ada di sini, bukan di browser.
 import { DurableObject } from 'cloudflare:workers';
 import SEED from './seed.json';
+export { Live } from './live.js';
 
 const MIN = 60e3,
   HOUR = 60 * MIN,
@@ -234,6 +235,7 @@ const clean = (b) => ({
   owner: str(b.owner, 40),
   tagline: str(b.tagline, 80),
   sample: !!b.sample,
+  social: b.social !== false,
   palette: oneOf(b.palette, ['oxblood', 'wine', 'blush']),
   rooms: arr(b.rooms)
     .slice(0, 16)
@@ -290,7 +292,12 @@ const clean = (b) => ({
     })),
   films: arr(b.films)
     .slice(0, 60)
-    .map((k) => ({ ...tulisan(k), watch: link(k?.watch), trailer: link(k?.trailer) })),
+    .map((k) => ({
+      ...tulisan(k),
+      text: str(k?.text, 1500),
+      watch: link(k?.watch),
+      trailer: link(k?.trailer),
+    })),
   books: arr(b.books).slice(0, 120).map(tulisan),
 });
 const tulisan = (k) => ({
@@ -359,7 +366,8 @@ async function page(req, env) {
     o = new URL(req.url).origin,
     t = await (await env.ASSETS.fetch(new URL('/', req.url))).text();
   const isi = {
-    TITLE: e(s.owner),
+    // sebelum nama diisi, jangan tampilkan teks contoh
+    TITLE: e(!s.owner.trim() || s.owner === 'Your name' ? 'The Museum' : s.owner),
     TAGLINE: e(s.tagline),
     ORIGIN: e(o),
     SAMPLE: s.sample ? '' : 'hidden',
@@ -387,8 +395,7 @@ async function page(req, env) {
         'x-content-type-options': 'nosniff',
         'referrer-policy': 'strict-origin-when-cross-origin',
         'permissions-policy': 'camera=(self), microphone=(), geolocation=()',
-        'content-security-policy':
-          "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'",
+        'content-security-policy': `default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' ${o.replace(/^http/, 'ws')}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'self'`,
       },
     },
   );
@@ -417,6 +424,14 @@ export default {
       if (p.startsWith('/api/')) return await api(req, env, p);
       const m = /^\/media\/([a-f0-9]{32})$/.exec(p);
       if (m) return await media(req, env, ctx, m[1]);
+      if (p === '/live') {
+        if (
+          req.headers.get('upgrade') !== 'websocket' ||
+          req.headers.get('origin') !== new URL(req.url).origin
+        )
+          throw new Err(403, 'Request refused.');
+        return env.LIVE.get(env.LIVE.idFromName('utama'), { locationHint: 'apac' }).fetch(req);
+      }
       if (['/', '/index.html', '/kelola'].includes(p)) return await page(req, env);
       return env.ASSETS.fetch(req);
     } catch (x) {

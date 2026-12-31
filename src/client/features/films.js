@@ -5,6 +5,7 @@ import { isOwner } from '../editor/account.js';
 import { hasStory, plainText } from '../editor/blocks.js';
 import { openEditor } from '../editor/editor.js';
 import { SPINE_COLORS, hashCode, spineColor, starsHTML } from './bookshelf.js';
+import { star } from './frames.js';
 import { openReader } from './reader.js';
 import { imageURL } from '../images/pictures.js';
 import {
@@ -22,6 +23,32 @@ import { closePopup, openPopup } from '../ui/popup.js';
 
 export function filmsList() {
   return state.content.films || [];
+}
+
+/** What the film is about. Older films may only have a review, so that is shown instead. */
+export function aboutFilm(f) {
+  return f.text?.trim() || plainText(f.story);
+}
+
+function wrapLines(g, text, font, width) {
+  g.font = font;
+  const lines = [];
+  for (const paragraph of text.split(/\n+/)) {
+    let line = '';
+    for (const word of paragraph.split(/\s+/)) {
+      const longer = (line + ' ' + word).trim();
+      if (line && g.measureText(longer).width > width) {
+        lines.push(line);
+        line = word;
+      } else {
+        line = longer;
+      }
+    }
+    if (line) {
+      lines.push(line);
+    }
+  }
+  return lines;
 }
 
 export function drawScreen(r) {
@@ -90,24 +117,19 @@ export function drawScreen(r) {
   drawText(g, [f.done, f.author].filter(Boolean).join(', '), 540, y, 40, '#e6bfa0', 'left', SANS_FONT, 800);
   y += 80;
   const n = +f.rating || 0;
-  for (let i = 0; i < 5; i++) {
-    g.fillStyle = n >= i + 1 ? '#f0b65a' : n > i ? '#a87b3c' : '#5c3a30';
-    g.save();
-    g.translate(560 + i * 62, y);
-    g.beginPath();
-    for (let k = 0; k < 10; k++) {
-      const w = (k * Math.PI) / 5;
-      const q = k % 2 ? 11 : 26;
-      g.lineTo(Math.sin(w) * q, -Math.cos(w) * q);
+  if (n) {
+    for (let i = 0; i < 5; i++) {
+      star(g, n >= i + 1 ? '#f0b65a' : n > i ? '#a87b3c' : '#5c3a30', 552 + i * 31, y - 30, 12);
     }
-    g.fill();
-    g.restore();
+    y += 36;
   }
-  y += 90;
-  if (f.fit) {
-    drawText(g, 'Watch it', 540, y, 34, '#e6bfa0', 'left', SANS_FONT);
-    drawText(g, f.fit, 540, y + 52, 42, '#fff3e2', 'left', SANS_FONT, 800);
-  }
+  // the description, as many lines as there is room for
+  const lines = wrapLines(g, aboutFilm(f), `36px ${SANS_FONT}`, 780);
+  const room = Math.max(1, Math.floor((650 - y) / 50));
+  lines.slice(0, room).forEach((l, i) => {
+    const cut = i === room - 1 && lines.length > room;
+    drawText(g, cut ? l.replace(/[\s,.;:]*\S*$/, '…') : l, 540, y + i * 50, 36, '#fff3e2', 'left', SANS_FONT);
+  });
   t.needsUpdate = true;
   state.framesToDraw = 4;
 }
@@ -183,7 +205,7 @@ export function openFilmList() {
     const p = $('pop');
     p.querySelectorAll('[data-f]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.f === i));
     const o = p.querySelector('.fone');
-    o.innerHTML = `<h3>${escapeHTML(f.title)}</h3><p class="by">${escapeHTML([f.done, f.author].filter(Boolean).join(', '))}</p>${starsHTML(f.rating, 'f')}${f.fit ? `<p><b>Watch it</b> ${escapeHTML(f.fit)}</p>` : ''}${plainText(f.story) ? `<p class="ex">${escapeHTML(plainText(f.story).slice(0, 190))}${plainText(f.story).length > 190 ? '…' : ''}</p>` : ''}<div class="links">${safeLink(f.watch) ? `<a class="btn" target="_blank" rel="noopener" href="${escapeHTML(safeLink(f.watch))}">Where to watch</a>` : ''}${safeLink(f.trailer) ? `<a class="btn alt" target="_blank" rel="noopener" href="${escapeHTML(safeLink(f.trailer))}">Trailer</a>` : ''}${hasStory(f) ? '<button class="btn alt" id="fRead">Read my review</button>' : ''}<button class="btn alt" id="fShow">Show it on the big screen</button></div>`;
+    o.innerHTML = `<h3>${escapeHTML(f.title)}</h3><p class="by">${escapeHTML([f.done, f.author].filter(Boolean).join(', '))}</p>${starsHTML(f.rating, 'f')}${aboutFilm(f) ? `<p class="about">${escapeHTML(aboutFilm(f))}</p>` : isOwner ? '<p class="ex">No description yet. Add one in Edit, under Films.</p>' : ''}${f.fit ? `<p class="ex"><b>Watch it</b> ${escapeHTML(f.fit)}</p>` : ''}<div class="links">${safeLink(f.watch) ? `<a class="btn" target="_blank" rel="noopener" href="${escapeHTML(safeLink(f.watch))}">Where to watch</a>` : ''}${safeLink(f.trailer) ? `<a class="btn alt" target="_blank" rel="noopener" href="${escapeHTML(safeLink(f.trailer))}">Trailer</a>` : ''}${hasStory(f) ? '<button class="btn alt" id="fRead">Read my review</button>' : ''}<button class="btn alt" id="fShow">Show it on the big screen</button></div>`;
     $('fShow').onclick = () => {
       closePopup();
       if (!state.sitting) {

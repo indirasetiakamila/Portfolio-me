@@ -16,9 +16,11 @@
 <section id="door"><div>
  <h1 id="owner">{{TITLE}}</h1><p id="tagline">{{TAGLINE}}</p>
  <form id="enter"><input id="visitor" maxlength="24" autocomplete="off" aria-label="Your first name, optional" placeholder="Your first name (optional)"><button class="btn" id="go">Walk in</button></form>
+ <small id="seen">Other visitors can see this name and your character while you are here.</small>
  <small id="sample" {{SAMPLE}}>Sample projects, products and prices for now.</small>
 </div></section>
 <header id="top" hidden><button id="brand"></button><nav><button id="toRooms" aria-expanded="false">Rooms</button><button id="toList" aria-expanded="false">List</button><button id="toEdit" aria-expanded="false" hidden>Edit</button></nav></header>
+<button id="people" hidden></button>
 <p id="hint" hidden></p>
 <div id="stick" hidden aria-hidden="true"><i></i></div>
 <button id="act" class="btn" hidden></button>

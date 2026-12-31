@@ -10,16 +10,20 @@ import { updateStatus } from './movement.js';
 import { buildHall } from '../rooms/hall.js';
 import { ROOM_BUILDERS } from '../rooms/index.js';
 import { look, pos } from '../scene/constants.js';
-import { leafGeometry } from '../scene/furniture.js';
+import { switchMirrors } from '../scene/mirror.js';
 
 export function buildMuseum() {
   if (state.world) {
     state.scene.remove(state.world);
+    // other visitors keep their bodies; they step into the new rooms on the next frame
+    for (const r of state.builtRooms) {
+      r.g.children.filter((o) => o.userData.isPerson).forEach((o) => o.removeFromParent());
+    }
     state.world.traverse((o) => {
-      if (o.geometry && o.geometry !== leafGeometry) {
+      if (o.geometry && !o.geometry.userData.shared) {
         o.geometry.dispose();
       }
-      if (o.isInstancedMesh) {
+      if (o.isInstancedMesh || o.isReflector) {
         o.dispose();
       }
     });
@@ -68,6 +72,7 @@ export function buildMuseum() {
       spin: [],
       shelves: [],
       spots: [],
+      mirrors: [],
       g: new THREE.Group(),
       ...o,
     };
@@ -205,6 +210,7 @@ export function enterRoom(k) {
       r.lazy.forEach((l) => l.free());
     }
   }
+  switchMirrors(state.builtRooms[k]);
   const X0 = Math.min(...on.map((r) => r.box[0]));
   const X1 = Math.max(...on.map((r) => r.box[2]));
   const Z0 = Math.min(...on.map((r) => r.box[1]));

@@ -6,7 +6,8 @@ import { PALETTES, WALLS } from '../config/palettes.js';
 import { SANS_FONT, drawText, fillRect, makeCanvas } from '../lib/canvas.js';
 import { DIRECTIONS } from '../museum/floorplan.js';
 import { WALL_THICKNESS } from '../scene/constants.js';
-import { addPlant } from '../scene/furniture.js';
+import { hasOwnerName, museumName } from '../lib/names.js';
+import { addPlant } from '../scene/plants.js';
 import {
   addArchTrim,
   addBox,
@@ -68,10 +69,10 @@ export function addLettering(room, y, w, z) {
           : DIRECTIONS[d][1] + ' ' + state.content.rooms[room.kids[d]].name,
       )
       .join('      ');
-    const a = room.i ? room.d.name : state.visitor ? 'Welcome, ' + state.visitor : state.content.owner;
+    const a = room.i ? room.d.name : state.visitor ? 'Welcome, ' + state.visitor : museumName();
     const b = room.i
       ? way
-      : state.visitor
+      : state.visitor && hasOwnerName()
         ? state.content.owner + ' is glad you came'
         : state.content.tagline;
     const col = room.d.wall === 'light' && room.i && room.lightFar ? '#5b1a1e' : '#f3d9b8';

@@ -2,7 +2,9 @@
 
 import { state } from '../state.js';
 import { openShelf } from '../features/bookshelf.js';
+import { companions, waveAt } from '../features/company.js';
 import { held, putDown, sip } from '../features/handheld.js';
+import { chooseLook } from '../features/visitor.js';
 import { $ } from '../lib/dom.js';
 import { sitDown, standUp, visitStop } from '../museum/movement.js';
 import { look, pos } from '../scene/constants.js';
@@ -73,7 +75,13 @@ function spotPointedAt(room) {
   room.spots.forEach((spot, i) => {
     const { distance, facing } = sightOf(spot);
     if (distance < spot.range && (facing > (best?.facing ?? 0.45) || distance < 0.7)) {
-      best = { facing, key: `spot-${room.i}-${i}`, text: spot.label, run: () => spot.act(room) };
+      best = {
+        facing,
+        key: `spot-${room.i}-${i}`,
+        text: spot.label,
+        mirror: spot.mirror,
+        run: () => spot.act(room),
+      };
     }
   });
   return best;
@@ -102,6 +110,13 @@ function findActions() {
   if (held) {
     const text = held.kind === 'popcorn' ? 'Eat popcorn' : held.left ? 'Sip' : 'Empty cup';
     more.push({ text, run: sip }, { text: 'Put it down', run: () => putDown() });
+  }
+  const atMirror = !state.sitting && spotPointedAt(room)?.mirror;
+  if (atMirror || companions().some((o) => o.place.room === room.key)) {
+    more.push({ text: 'Wave', run: waveAt });
+  }
+  if (atMirror) {
+    more.push({ text: 'Change your look', run: chooseLook });
   }
   return { main, more };
 }

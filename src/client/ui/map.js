@@ -1,5 +1,6 @@
 // The floor plan and the "Where to first?" question.
 
+import { chooseLook } from '../features/visitor.js';
 import { state } from '../state.js';
 import { LAYOUTS } from '../config/layouts.js';
 import { openShelf } from '../features/bookshelf.js';
@@ -101,12 +102,16 @@ export function askWhereFirst() {
     return;
   }
   $('start').innerHTML =
-    `<div role="dialog" aria-label="Choose a room"><h2>${state.visitor ? `Hi ${escapeHTML(state.visitor)}, where to first?` : 'Where to first?'}</h2><div class="cols">${floorPlanSVG(-1)}<div class="cards">${roomCards(-1)}</div></div><button class="btn alt" id="wander">Just walk around</button></div>`;
+    `<div role="dialog" aria-label="Choose a room"><h2>${state.visitor ? `Hi ${escapeHTML(state.visitor)}, where to first?` : 'Where to first?'}</h2><div class="cols">${floorPlanSVG(-1)}<div class="cards">${roomCards(-1)}</div></div><div class="links"><button class="btn alt" id="wander">Just walk around</button><button class="btn alt" id="dressUp">Choose your look</button></div></div>`;
   $('start').hidden = false;
   updateControls();
   $('wander').focus({
     preventScroll: true,
   });
+  $('dressUp').onclick = () => {
+    $('start').hidden = true;
+    chooseLook();
+  };
   $('wander').onclick = () => {
     $('start').hidden = true;
     updateControls();

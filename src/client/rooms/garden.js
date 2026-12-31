@@ -1,6 +1,5 @@
 // Layout: open courtyard with trees.
 
-import * as THREE from 'three';
 import { state } from '../state.js';
 import { PALETTES } from '../config/palettes.js';
 import {
@@ -11,7 +10,8 @@ import {
   roomWallMaterial,
   wallSlots,
 } from './shell.js';
-import { addLeaves, addPlant, addTree, leafGeometry } from '../scene/furniture.js';
+import { addTree } from '../scene/furniture.js';
+import { addLeaves, addPlant, addTrailing } from '../scene/plants.js';
 import { addBox, materials, wallMaterial, wallProfile } from '../scene/kit.js';
 import { addPiece } from '../scene/pieces.js';
 
@@ -30,22 +30,13 @@ export function buildGarden(room, items) {
   addEndWalls(room, () => wallProfile(6.2, H, 3.5), w, roomWallMaterial(room, 1), 4.55, 4);
   for (const s of [-1, 1]) {
     addBox(0.5, 0.1, room.L - 0.5, c, s * 6.3, H + 0.05, -room.L / 2);
-    const n = Math.round(room.L * 52);
-    const m = new THREE.InstancedMesh(leafGeometry, materials.leaf, n);
-    const o = new THREE.Object3D();
-    for (let i = 0; i < n; i++) {
-      const a = i * 2.4;
-      o.position.set(
-        s * (6.28 + Math.cos(a) * 0.24),
-        H + 0.12 + (((i * 37) % 100) / 100) * 0.42 + Math.sin(i * 0.13) * 0.08,
-        -0.4 - ((i * 0.618) % 1) * (room.L - 0.8),
-      );
-      o.rotation.set(a, i, a * 1.3);
-      o.scale.set(0.03, 0.13, 0.07);
-      o.updateMatrix();
-      m.setMatrixAt(i, o.matrix);
-    }
-    state.parentGroup.add(m);
+    // ivy that hangs over the edge of the roof
+    addTrailing(Math.round(room.L * 48), (t, roll) => {
+      const z = -0.4 - t * (room.L - 0.8);
+      const long = 0.16 + 0.34 * Math.abs(Math.sin(z * 1.9) * Math.sin(z * 0.7 + s));
+      const down = roll() ** 1.5;
+      return [s * (6.02 + roll() * 0.4 * (1 - down)), H + 0.16 - down * long, z, (-s * Math.PI) / 2];
+    });
   }
   wallSlots(items.length, 6.2, B, -1.2 - B / 2, {
     max: 4.1,
@@ -54,8 +45,8 @@ export function buildGarden(room, items) {
     for (const s of [-1, 1]) {
       const z = -1.2 - i * B + (i ? (i === nb ? 0.1 : 0) : -0.1);
       addBox(0.62, 0.42, 1.5, wallMaterial(PALETTES[state.content.palette].clay), s * 5.88, 0.21, z);
-      addLeaves(170, 1.1, s * 5.86, 0.62, z - 0.35, 0.36, 0.3);
-      addLeaves(170, 1.1, s * 5.86, 0.66, z + 0.35, 0.36, 0.34);
+      addLeaves(240, 0.9, s * 5.86, 0.6, z - 0.35, 0.34, 0.3);
+      addLeaves(240, 0.9, s * 5.86, 0.64, z + 0.35, 0.34, 0.36);
     }
   }
   for (let i = 1; i < nb; i++) {

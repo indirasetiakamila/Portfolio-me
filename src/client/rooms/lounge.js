@@ -8,7 +8,8 @@ import {
   roomWallMaterial,
   wallSlots,
 } from './shell.js';
-import { addBookcase, addPendantLamp, addPlant, addSofa } from '../scene/furniture.js';
+import { addBookcase, addPendantLamp, addSofa } from '../scene/furniture.js';
+import { addPlant } from '../scene/plants.js';
 import { addBox, addCylinder, materials, wallMaterial, wallProfile } from '../scene/kit.js';
 import { addPiece } from '../scene/pieces.js';
 

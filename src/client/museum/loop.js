@@ -2,7 +2,9 @@
 
 import { state } from '../state.js';
 import { drawScreen, filmsList } from '../features/films.js';
+import { updateCompany } from '../features/company.js';
 import { placeHeldItem } from '../features/handheld.js';
+import { updateMyself } from '../features/visitor.js';
 import { $, reducedMotion } from '../lib/dom.js';
 import { goThroughDoor } from './build.js';
 import { distanceToDoor, toLocal, toWorld } from './floorplan.js';
@@ -218,11 +220,13 @@ export function renderLoop(t) {
     }
   }
   updateFlips(real);
+  updateCompany(real, t);
   updateActions();
   if (!state.framesToDraw) {
     return;
   }
   state.framesToDraw--;
+  updateMyself(real);
   const cw = toWorld(state.builtRooms[state.currentRoom], pos.x, pos.z);
   state.camera.position.set(cw.x, pos.y + Math.sin(state.headBob) * 0.012, cw.z);
   state.camera.rotation.set(look.pitch, look.yaw + state.builtRooms[state.currentRoom].a, 0);

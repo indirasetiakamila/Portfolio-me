@@ -7,7 +7,8 @@ import { DRINKS, openDrinksMenu } from '../features/drinks.js';
 import { addSpot } from '../features/spots.js';
 import { drawText, fillCircle, fillRect, makeCanvas } from '../lib/canvas.js';
 import { buildFlatRoom } from './shell.js';
-import { addChair, addLeaves, addPendantLamp } from '../scene/furniture.js';
+import { addChair, addPendantLamp } from '../scene/furniture.js';
+import { addLeaves } from '../scene/plants.js';
 import {
   addBox,
   addCushion,
@@ -163,7 +164,7 @@ export function buildCafe(room, items) {
     addCylinder(0.035, 0.035, 0.72, materials.metal, x, 0.37, z, 3, 14);
     addCylinder(0.24, 0.26, 0.03, materials.metal, x, 0.03, z, 3, 28);
     addCylinder(0.045, 0.055, 0.12, materials.pot, x + 0.1, 0.82, z, 3, 18);
-    addLeaves(16, 0.4, x + 0.1, 0.95, z, 0.07, 0.08);
+    addLeaves(34, 0.42, x + 0.1, 0.94, z, 0.07, 0.07);
     room.solids.push([x, z, 0.65, 0.65]);
     addChair(room, x, z + 0.78, Math.PI);
     addChair(room, x, z - 0.78, 0);

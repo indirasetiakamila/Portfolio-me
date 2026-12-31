@@ -7,6 +7,7 @@ import { request, saveMuseum } from './account.js';
 import { hasStory, plainText } from './blocks.js';
 import { openWriter } from './writer.js';
 import { SPINE_COLORS } from '../features/bookshelf.js';
+import { joinCompany, leaveCompany } from '../features/company.js';
 import { drawScreen, filmsList, readFilm } from '../features/films.js';
 import { readBook, readPiece } from '../features/reader.js';
 import { SHOPS } from '../features/shop.js';
@@ -20,6 +21,8 @@ import { EYE_HEIGHT, look, pos } from '../scene/constants.js';
 import { applyPalette } from '../scene/setup.js';
 import { floorPlanSVG } from '../ui/map.js';
 import { closeBoxes, closePanel, updateControls } from '../ui/panels.js';
+import { hasOwnerName } from '../lib/names.js';
+import { updateDoor } from '../ui/entrance.js';
 
 export let editing = null;
 export let rebuildTimer = 0;
@@ -190,7 +193,7 @@ export function renderEditor() {
     };
   }
   if (editing.v === 'home') {
-    h = `<h2>Edit your museum</h2>${state.olderDraft ? '<p class="todo">You have older unsaved changes on this device.</p><div class="line" style="margin:10px 0 20px"><button class="btn" data-a="loadDraft">Load them</button><button class="btn alt" data-a="dropDraft">Delete them</button></div>' : ''}${textField('owner', 'Your name or museum name', state.content.owner, 'maxlength="40"')}${textField('tagline', 'Line under the name', state.content.tagline, 'maxlength="80"')}
+    h = `<h2>Edit your museum</h2>${state.olderDraft ? '<p class="todo">You have older unsaved changes on this device.</p><div class="line" style="margin:10px 0 20px"><button class="btn" data-a="loadDraft">Load them</button><button class="btn alt" data-a="dropDraft">Delete them</button></div>' : ''}${textField('owner', 'Your name or museum name', hasOwnerName() ? state.content.owner : '', 'maxlength="40" placeholder="Visitors see this at the door and on the wall"')}${textField('tagline', 'Line under the name', state.content.tagline, 'maxlength="80"')}
   <h3>Rooms</h3>${floorPlanSVG(-1)}${state.content.rooms.map((q, i) => `<div class="row"><button data-a="room" data-id="${q.id}"><b>${i + 1}. ${escapeHTML(q.name)}</b><small>${LAYOUTS[q.layout]?.name}, ${q.items.length} ${q.items.length === 1 ? 'piece' : 'pieces'}</small></button>${moveButtons('r', i, state.content.rooms.length)}</div>`).join('')}<div class="line"><button class="btn" data-a="addRoom" ${state.content.rooms.length >= 16 ? 'disabled' : ''}>Add a room</button></div>
   <h3>Bookshelf</h3>${(state.content.books || []).map((q, i) => `<div class="row"><button data-a="book" data-id="${q.id}"><b>${escapeHTML(q.title || 'Untitled')}</b><small>${escapeHTML([q.author, q.rating ? q.rating + ' out of 5' : ''].filter(Boolean).join(', '))}</small></button>${moveButtons('b', i, state.content.books.length)}</div>`).join('') || '<p class="ex">No books yet.</p>'}${state.content.rooms.some((q) => q.layout === 'lounge') ? '' : '<p class="ex">The shelves stand in a Reading lounge. Add one so visitors can find your books.</p>'}<div class="line"><button class="btn" data-a="addBook" ${(state.content.books || []).length >= 120 ? 'disabled' : ''}>Add a book</button></div>
   <h3>Films</h3>${
@@ -208,9 +211,9 @@ export function renderEditor() {
     )
     .join(
       '',
-    )}</div><label class="chk"><input type="checkbox" id="f-sample" data-c="sample" ${state.content.sample ? 'checked' : ''}>Show the “sample” note at the door</label><div class="line"><button class="btn alt" data-a="signOut">Sign out</button></div>`;
+    )}</div><label class="chk"><input type="checkbox" id="f-sample" data-c="sample" ${state.content.sample ? 'checked' : ''}>Show the “sample” note at the door</label><label class="chk"><input type="checkbox" id="f-social" data-c="social" ${state.content.social !== false ? 'checked' : ''}>Let visitors see each other walk around</label><div class="line"><button class="btn alt" data-a="signOut">Sign out</button></div>`;
   } else if (editing.v === 'book') {
-    h = `<button class="back" data-a="home">← Back</button><h2>${editing.l === 'films' ? 'Film' : 'Book'}</h2>${textField('title', 'Title', bk.title, 'maxlength="90"')}${textField('author', editing.l === 'films' ? 'Director or cast' : 'Author', bk.author, 'maxlength="80"')}<div class="two"><label>Your rating<select id="f-rating" data-c="rating"><option value="0">Not rated</option>${[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1].map((n) => `<option value="${n}" ${+bk.rating === n ? 'selected' : ''}>${n} out of 5</option>`).join('')}</select></label>${editing.l === 'films' ? textField('done', 'Year', bk.done, 'maxlength="30" placeholder="2024"') : textField('done', 'Finished', bk.done, 'maxlength="30" placeholder="March 2026"')}</div>${editing.l === 'films' ? textField('fit', 'Watch it', bk.fit, 'maxlength="140" placeholder="on a rainy Sunday with tea"') + textField('watch', 'Where to watch, link (optional)', bk.watch, 'inputmode="url" placeholder="https://"') + textField('trailer', 'Trailer link (optional)', bk.trailer, 'inputmode="url" placeholder="https://"') : textField('fit', 'Good for', bk.fit, 'maxlength="140" placeholder="People starting their first job"')}
+    h = `<button class="back" data-a="home">← Back</button><h2>${editing.l === 'films' ? 'Film' : 'Book'}</h2>${textField('title', 'Title', bk.title, 'maxlength="90"')}${textField('author', editing.l === 'films' ? 'Director or cast' : 'Author', bk.author, 'maxlength="80"')}<div class="two"><label>Your rating<select id="f-rating" data-c="rating"><option value="0">Not rated</option>${[5, 4.5, 4, 3.5, 3, 2.5, 2, 1.5, 1].map((n) => `<option value="${n}" ${+bk.rating === n ? 'selected' : ''}>${n} out of 5</option>`).join('')}</select></label>${editing.l === 'films' ? textField('done', 'Year', bk.done, 'maxlength="30" placeholder="2024"') : textField('done', 'Finished', bk.done, 'maxlength="30" placeholder="March 2026"')}</div>${editing.l === 'films' ? `<label>What it is about<textarea id="f-text" data-f="text" maxlength="1500" placeholder="The story in a few sentences. This is what visitors read first.">${escapeHTML(bk.text || '')}</textarea></label>` + textField('fit', 'Watch it', bk.fit, 'maxlength="140" placeholder="on a rainy Sunday with tea"') + textField('watch', 'Where to watch, link (optional)', bk.watch, 'inputmode="url" placeholder="https://"') + textField('trailer', 'Trailer link (optional)', bk.trailer, 'inputmode="url" placeholder="https://"') : textField('fit', 'Good for', bk.fit, 'maxlength="140" placeholder="People starting their first job"')}
   <label>${editing.l === 'films' ? 'Poster colour' : 'Spine colour'}</label><div class="dots">${SPINE_COLORS.map(([c], i) => `<button data-a="bcol" data-n="${i}" style="background:${c}" aria-label="Colour ${i + 1}" aria-pressed="${(bk.color || 0) === i}"></button>`).join('')}</div>${editing.l === 'films' ? storySection(bk, 'Your review', 'Why you love it, favourite scenes, who to watch it with.') + photosSection(bk, 'Poster and photos. The main one is the poster.') : storySection(bk, 'Your notes', 'A summary, what you took from it, quotes, key points, photos of your mind map.') + photosSection(bk, 'Cover and photos. The main one is the cover.')}<div class="line"><button class="btn alt" data-a="delBook">Delete this ${editing.l === 'films' ? 'film' : 'book'}</button></div>`;
   } else if (editing.v === 'room') {
     h = `<button class="back" data-a="home">← All rooms</button><h2>Room</h2>${textField('name', 'Room name', r.name, 'maxlength="40"')}${(() => {
@@ -634,6 +637,7 @@ export function setupEditor() {
           author: '',
           rating: 0,
           fit: '',
+          text: '',
           done: '',
           watch: '',
           trailer: '',
@@ -764,6 +768,7 @@ export function setupEditor() {
       const k = t.dataset.f;
       if (editing.v === 'home') {
         state.content[k] = v;
+        updateDoor();
       } else if (editing.v === 'book') {
         editedBook()[k] = v;
       } else if (editing.v === 'room') {
@@ -814,6 +819,10 @@ export function setupEditor() {
       const l = (it.bundle ||= []);
       it.bundle = t.checked ? [...l, t.value] : l.filter((x) => x !== t.value);
       markChanged();
+    } else if (t.dataset.c === 'social') {
+      state.content.social = t.checked;
+      t.checked ? joinCompany() : leaveCompany();
+      markChanged(false);
     } else if (t.dataset.c === 'sample') {
       state.content.sample = t.checked;
       markChanged(false);

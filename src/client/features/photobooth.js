@@ -12,7 +12,11 @@ import {
   makeCanvas,
 } from '../lib/canvas.js';
 import { $, escapeHTML } from '../lib/dom.js';
+import { hasOwnerName, museumName } from '../lib/names.js';
 import { openPopup } from '../ui/popup.js';
+import { BACKDROPS, paintBackdrop } from './backdrops.js';
+import { changeBackground } from './cutout.js';
+import { FRAMES } from './frames.js';
 
 /* drawn faces for the frame previews */
 export function sampleFaces(k) {
@@ -53,116 +57,6 @@ export function sampleFaces(k) {
   });
 }
 
-export function makeFrame(id, name, bg, ink, fn, edge) {
-  return {
-    id,
-    name,
-    bg,
-    ink,
-    fn,
-    edge,
-  };
-}
-export const FRAMES = [
-  makeFrame('ox', 'Oxblood', '#5b1a1e', '#f3d9b8', (g, w, h) => {
-    g.strokeStyle = '#c49a5e';
-    g.lineWidth = 4;
-    g.strokeRect(16, 16, w - 32, h - 32);
-  }),
-  makeFrame('plaster', 'Plaster', '#f1e7de', '#5b1a1e', (g, w, h) => {
-    for (let i = 0; i * 70 < w + 70; i++) {
-      g.strokeStyle = '#d8b9a4';
-      g.lineWidth = 5;
-      g.beginPath();
-      g.moveTo(i * 70 - 25, h);
-      g.lineTo(i * 70 - 25, h - 26);
-      g.arc(i * 70, h - 26, 25, Math.PI, 0);
-      g.lineTo(i * 70 + 25, h);
-      g.stroke();
-    }
-  }),
-  makeFrame('film', 'Film', '#17100f', '#f6e7d3', (g, w, h) => {
-    for (let y = 14; y < h; y += 38) {
-      for (const x of [8, w - 28]) {
-        fillRect(g, '#f6e7d3', x, y, 20, 22, 4);
-      }
-    }
-  }),
-  makeFrame('matcha', 'Matcha', '#dfe7bd', '#42522a', (g, w, h) => {
-    const q = 20;
-    for (let y = 0; y < h / q; y++) {
-      for (let x = 0; x < w / q; x++) {
-        if ((x + y) % 2 && (x < 2 || y < 2 || x >= w / q - 2 || y >= h / q - 2)) {
-          fillRect(g, '#8ba05a', x * q, y * q, q, q);
-        }
-      }
-    }
-  }),
-  makeFrame('sudoku', 'Sudoku', '#fbf5ea', '#2b1614', (g, w, h) => {
-    const q = w / 9;
-    g.strokeStyle = '#cbb3a4';
-    for (let i = 0; i <= 9; i++) {
-      g.lineWidth = i % 3 ? 1.5 : 5;
-      g.beginPath();
-      g.moveTo(i * q, 0);
-      g.lineTo(i * q, h);
-      g.stroke();
-    }
-    for (let i = 0; i * q < h; i++) {
-      g.lineWidth = i % 3 ? 1.5 : 5;
-      g.beginPath();
-      g.moveTo(0, i * q);
-      g.lineTo(w, i * q);
-      g.stroke();
-    }
-  }),
-  makeFrame('garden', 'Garden', '#f3d6c6', '#4a5a30', null, (g, w, h) => {
-    for (let i = 0; i < 74; i++) {
-      const a = i * 2.4;
-      const s = i % 4;
-      const t = (i * 0.618) % 1;
-      const x = s === 0 ? t * w : s === 1 ? w - 14 : s === 2 ? t * w : 14;
-      const y = s === 0 ? 14 : s === 1 ? t * h : s === 2 ? h - 14 : t * h;
-      g.save();
-      g.translate(x, y);
-      g.rotate(a);
-      g.fillStyle = ['#66724a', '#8ba05a', '#4f5d3b'][i % 3];
-      g.beginPath();
-      g.ellipse(0, 0, 8, 25, 0, 0, 7);
-      g.fill();
-      g.restore();
-      if (i % 6 === 0) {
-        fillCircle(g, '#c4694b', x, y, 9);
-      }
-    }
-  }),
-  makeFrame(
-    'ticket',
-    'Cinema',
-    '#a32b2b',
-    '#fff1dc',
-    (g, w, h) => {
-      for (let i = 0; i < w / 44; i += 2) {
-        fillRect(g, '#fff1dc', i * 44, 0, 44, h);
-      }
-    },
-    (g, w) => {
-      for (let i = 0; i < w / 44; i++) {
-        fillCircle(g, i % 2 ? '#a32b2b' : '#fff1dc', i * 44 + 22, 4, 21);
-      }
-    },
-  ),
-  makeFrame('party', 'Confetti', '#fff6ea', '#a32b2b', (g, w, h) => {
-    const c = ['#a32b2b', '#e08a62', '#c49a5e', '#8ba05a', '#46525c'];
-    for (let i = 0; i < 260; i++) {
-      g.save();
-      g.translate((i * 97.3) % w, (i * 211.7) % h);
-      g.rotate(i);
-      fillRect(g, c[i % 5], -9, -4, 18, 8, 2);
-      g.restore();
-    }
-  }),
-];
 export const SHAPES = {
   strip: ['Strip of 4', 4],
   grid: ['Grid of 4', 4],
@@ -258,10 +152,13 @@ export function openPhotoBooth(shape) {
     f: 0,
     filt: 'none',
     shots: [],
-    cap:
-      state.content.owner && state.content.owner !== 'Your name'
-        ? `At ${state.content.owner}’s museum`
-        : 'A day at the museum',
+    back: 'none',
+    cap: (state.visitor
+      ? `${state.visitor} at ${museumName()}`
+      : hasOwnerName()
+        ? `At ${museumName()}`
+        : 'A day at the museum'
+    ).slice(0, 34),
     stream: null,
     gone: false,
     run: false,
@@ -278,7 +175,7 @@ export function openPhotoBooth(shape) {
       .map(([k, v]) => `<button data-v="${k}">${v[0]}</button>`)
       .join(
         '',
-      )}</div><h3>Frame</h3><div class="frs">${FRAMES.map((f, i) => `<button data-fr="${i}" aria-label="${f.name}"><img src="${frameThumbnail(i)}" alt=""><span>${f.name}</span></button>`).join('')}</div><h3>Look</h3><div class="seg" data-g="filt">${Object.entries(
+      )}</div><h3>Frame</h3><div class="frs">${FRAMES.map((f, i) => `<button data-fr="${i}" aria-label="${f.name}"><img src="${frameThumbnail(i)}" alt=""><span>${f.name}</span></button>`).join('')}</div><h3>Background</h3><div class="frs backs"><button data-back="none"><span class="asis">Keep mine</span></button><button data-back="blur"><span class="asis soft">Soft blur</span></button>${BACKDROPS.map((b) => `<button data-back="${b.id}" aria-label="${b.name}"><img src="${backdropThumbnail(b.id)}" alt=""><span>${b.name}</span></button>`).join('')}</div><h3>Colours</h3><div class="seg" data-g="filt">${Object.entries(
       FILTERS,
     )
       .map(([k, v]) => `<button data-v="${k}">${v}</button>`)
@@ -293,11 +190,53 @@ export function openPhotoBooth(shape) {
   const need = () => SHAPES[st.shape][1];
   let cooked = [];
   let key = '';
+  let swapped = null; // the photos with the chosen background, once they are ready
+  /** Cuts the visitor out of every photo and puts the chosen background behind. */
+  const swapBackground = async () => {
+    const back = st.back;
+    const stamp = st.stamp;
+    swapped = null;
+    if (back === 'none' || st.shots.length < need()) {
+      return;
+    }
+    const stage = p.querySelector('.stage');
+    stage.classList.add('working');
+    $('bSay').textContent = 'Putting the background behind you…';
+    let note = '';
+    try {
+      const done = [];
+      for (const s of st.shots) {
+        done.push(await changeBackground(s, back));
+      }
+      if (st.gone || st.back !== back || st.stamp !== stamp) {
+        return;
+      }
+      swapped = done;
+      if (!done.some((c) => c.changed)) {
+        note = 'I could not find a person in this photo, so the background stays as it was.';
+      }
+    } catch (error) {
+      console.error(error);
+      if (st.gone || st.back !== back || st.stamp !== stamp) {
+        return;
+      }
+      st.back = 'none';
+      note = 'The background could not be changed on this device. Your photo is still here.';
+    }
+    stage.classList.remove('working');
+    st.version = Math.random();
+    draw();
+    go();
+    if (note) {
+      $('bSay').textContent = note;
+    }
+  };
   const draw = () => {
-    const k = st.filt + st.shots.length + st.stamp;
+    const k = [st.filt, st.shots.length, st.stamp, st.version, st.back].join();
     if (k !== key) {
       key = k;
-      cooked = st.shots.map((s) => applyFilter(s, st.filt));
+      const empty = st.back === 'none' || st.back === 'blur' ? [] : [paintBackdrop(st.back, 960, 720)];
+      cooked = (st.shots.length ? swapped || st.shots : empty).map((s) => applyFilter(s, st.filt));
     }
     const c = composePhoto(cooked, FRAMES[st.f], st.shape, st.cap);
     const o = $('bOut');
@@ -306,6 +245,9 @@ export function openPhotoBooth(shape) {
     o.getContext('2d').drawImage(c, 0, 0);
     p.querySelectorAll('[data-g] button').forEach((b) =>
       b.setAttribute('aria-pressed', st[b.parentNode.dataset.g] === b.dataset.v),
+    );
+    p.querySelectorAll('[data-back]').forEach((b) =>
+      b.setAttribute('aria-pressed', b.dataset.back === st.back),
     );
     p.querySelectorAll('[data-fr]').forEach((b) => b.setAttribute('aria-pressed', +b.dataset.fr === st.f));
     return c;
@@ -321,6 +263,7 @@ export function openPhotoBooth(shape) {
     playNoise(1.5, 420, 380, 0.1, 4);
     [0, 0.3, 0.6, 0.9, 1.2].forEach((t) => playTone(170, 150, 0.12, 0.05, 'square', t));
     p.firstElementChild.scrollTop = 0;
+    swapBackground();
   };
   const go = () => {
     const done = st.shots.length >= need();
@@ -350,6 +293,8 @@ export function openPhotoBooth(shape) {
       q('bAgain').onclick = () => {
         st.shots = [];
         st.stamp = Math.random();
+        swapped = null;
+        p.querySelector('.stage').classList.remove('working');
         view();
         draw();
         go();
@@ -411,6 +356,7 @@ export function openPhotoBooth(shape) {
     st.run = true;
     go();
     st.shots = [];
+    swapped = null;
     while (st.shots.length < need()) {
       for (const n of [3, 2, 1]) {
         if (st.gone) {
@@ -479,9 +425,21 @@ export function openPhotoBooth(shape) {
     }
     if (b.dataset.fr) {
       st.f = +b.dataset.fr;
+    } else if (b.dataset.back) {
+      st.back = b.dataset.back;
+      p.querySelector('.stage').classList.remove('working');
+      swapped = null;
+      draw();
+      go();
+      return swapBackground();
     } else if (b.dataset.v) {
       st[b.parentNode.dataset.g] = b.dataset.v;
       view();
+      if (st.back !== 'none' && !swapped) {
+        draw();
+        go();
+        return swapBackground();
+      }
     } else {
       return;
     }
@@ -495,6 +453,14 @@ export function openPhotoBooth(shape) {
   view();
   draw();
   go();
+}
+const backdropThumbs = {};
+function backdropThumbnail(id) {
+  return (backdropThumbs[id] ||= (() => {
+    const [o, g] = makeCanvas(200, 150);
+    g.drawImage(paintBackdrop(id, 400, 300), 0, 0, 200, 150);
+    return canvasToURL(o);
+  })());
 }
 export const frameThumbs = {};
 export function frameThumbnail(i) {

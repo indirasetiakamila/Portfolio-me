@@ -10,6 +10,7 @@ Museum 3D yang bisa dijelajahi di browser: galeri project, rak buku, toko, kafe,
 | Server               | Cloudflare Workers                                                             |
 | Isi museum dan login | Durable Object SQLite                                                          |
 | Foto                 | Cloudflare KV                                                                  |
+| Pengunjung bareng    | Durable Object `Live` lewat WebSocket, tidak menyimpan apa pun                 |
 | Email kode login     | Resend                                                                         |
 
 Susunannya sama dengan `kafe-malang`. Database dan penyimpanan foto dibuat otomatis saat deploy pertama.
@@ -46,11 +47,12 @@ src/client/           semua yang berjalan di browser
   museum/             denah, jalan, kontrol, gambar per frame
   scene/              bahan bangunan 3D, cahaya, furnitur, karya
   rooms/              satu file untuk tiap layout ruangan
-  features/           rak buku, toko, minuman, film, photo booth
+  features/           rak buku, toko, minuman, film, photo booth, tampilan pengunjung, pengunjung lain
   ui/                 panel, denah, tombol, pesan singkat
   editor/             panel edit dan halaman tulis
   images/, lib/       gambar contoh dan alat bantu kecil
 src/server/index.js   login, simpan isi, foto, halaman
+src/server/live.js    pengunjung yang sedang ada di museum
 src/server/seed.json  isi contoh, dipakai sampai Save pertama
 test/                 tes server
 ```
@@ -73,10 +75,12 @@ test/                 tes server
    | `MAIL_FROM`      | Pengirim, misalnya `Museum <masuk@domainkamu.id>`, dari domain yang terverifikasi di Resend |
 
 3. **Settings > Domains & Routes > Add > Custom domain**, isi alamat museumnya.
-4. Kalau domainnya sudah jalan, ubah `workers_dev` jadi `false` di `wrangler.jsonc` supaya alamat bawaannya mati.
+4. Alamat `workers.dev` dimatikan lewat `workers_dev: false` di `wrangler.jsonc`. Untuk deploy baru tanpa domain, ubah dulu jadi `true`.
 
 Kunci jangan ditulis di kode atau dikirim lewat chat. Jangan pernah mengisi `DEV` di Cloudflare, itu khusus komputer.
 
 ## Privasi
+
+Selama ada di museum, nama yang diketik pengunjung, tampilan karakter, dan posisinya terlihat oleh pengunjung lain. Tidak ada yang disimpan dan tidak ada chat. Fitur ini bisa dimatikan di `/kelola` (“Let visitors see each other walk around”). Ganti latar di photo booth berjalan di perangkat pengunjung, fotonya tidak dikirim ke mana pun.
 
 Foto dari photo booth diproses di perangkat pengunjung dan tidak pernah dikirim ke server.

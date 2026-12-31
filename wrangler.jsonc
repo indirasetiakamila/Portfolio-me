@@ -5,17 +5,26 @@
   "build": { "command": "npm run build" },
   "compatibility_date": "2026-11-01",
   // Database dan penyimpanan foto dibuat otomatis waktu pertama kali deploy, jadi tidak perlu id di sini
-  "durable_objects": { "bindings": [{ "name": "DATA", "class_name": "Data" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Data"] }],
+  "durable_objects": {
+    "bindings": [
+      { "name": "DATA", "class_name": "Data" },
+      { "name": "LIVE", "class_name": "Live" },
+    ],
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Data"] },
+    { "tag": "v2", "new_sqlite_classes": ["Live"] },
+  ],
   "kv_namespaces": [{ "binding": "MEDIA" }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "run_worker_first": ["/", "/index.html", "/kelola", "/api/*", "/media/*"],
+    "run_worker_first": ["/", "/index.html", "/kelola", "/api/*", "/media/*", "/live"],
   },
   "observability": { "enabled": true },
-  // Alamat workers.dev dinyalakan supaya bisa dites sebelum domain dipasang
-  "workers_dev": true,
+  // Museum hanya dibuka lewat domain sendiri; alamat workers.dev dimatikan
+  "workers_dev": false,
+  "preview_urls": false,
   // ADMIN_EMAILS, RESEND_API_KEY, dan MAIL_FROM diisi sebagai Secret di Cloudflare, jangan ditulis di sini
   "keep_vars": true,
 }
