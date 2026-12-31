@@ -251,7 +251,7 @@ function showPeople() {
     return `<div class="person"><span><b>${escapeHTML(nameOf(o))}</b><span>${escapeHTML(room)}</span></span>${k < 0 ? '' : `<button class="btn" data-go="${o.id}">Go there</button>`}</div>`;
   });
   openPopup(
-    `<h2>In the museum now</h2><div class="person"><span><b>${escapeHTML(state.visitor || 'You')}</b><span>You</span></span><button class="btn alt" id="myLook">Change your look</button></div>${rows.join('')}<p class="ex">People see each other’s name, look and place while they are here. Nothing is kept.</p>`,
+    `<h2>Here right now</h2><div class="person"><span><b>${escapeHTML(state.visitor || 'You')}</b><span>You</span></span><button class="btn alt" id="myLook">Change your look</button></div>${rows.join('')}<p class="ex">People see each other’s name, look and place while they are here. Nothing is kept.</p>`,
   );
   $('myLook').onclick = chooseLook;
   $('pop').onclick = (e) => {

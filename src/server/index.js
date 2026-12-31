@@ -116,7 +116,7 @@ const code6 = () => {
 };
 const body = async (req, max) => {
   const t = await req.text();
-  if (t.length > max) throw new Err(413, 'That is too much text for one museum.');
+  if (t.length > max) throw new Err(413, 'That is too much text for one space.');
   try {
     const x = JSON.parse(t);
     if (x && typeof x === 'object') return x;
@@ -173,7 +173,7 @@ async function sendCode(req, env) {
     body: JSON.stringify({
       from: env.MAIL_FROM,
       to: [email],
-      subject: `${code} is your museum code`,
+      subject: `${code} is your sign-in code`,
       text: `Your sign-in code: ${code}\n\nIt works once, for 10 minutes. Do not share it. If you did not ask for it, ignore this email.`,
     }),
   });
@@ -253,6 +253,7 @@ const clean = (b) => ({
         'studio',
         'restroom',
       ]),
+      ...(r?.perWall == null ? {} : { perWall: Math.min(5, Math.max(0, r.perWall | 0)) }),
       wall: oneOf(r?.wall, ['light', 'red', 'clay', 'ink']),
       ...(r?.from ? { from: id(r.from), dir: oneOf(r?.dir, ['ahead', 'left', 'right']) } : {}),
       items: arr(r?.items)
@@ -316,7 +317,7 @@ const tulisan = (k) => ({
 async function save(req, env) {
   const b = await body(req, 1800000),
     s = clean(b.museum || {});
-  if (!s.rooms.length) throw new Err(400, 'The museum needs at least one room.');
+  if (!s.rooms.length) throw new Err(400, 'Your space needs at least one room.');
   s.rev = Date.now();
   const r = await db(env).simpan(+b.base, s.rev, JSON.stringify(s), SEED.rev);
   if (r.konflik) throw new Err(409, 'A newer version was saved somewhere else.');
@@ -367,7 +368,7 @@ async function page(req, env) {
     t = await (await env.ASSETS.fetch(new URL('/', req.url))).text();
   const isi = {
     // sebelum nama diisi, jangan tampilkan teks contoh
-    TITLE: e(!s.owner.trim() || s.owner === 'Your name' ? 'The Museum' : s.owner),
+    TITLE: e(!s.owner.trim() || s.owner === 'Your name' ? 'The Space' : s.owner),
     TAGLINE: e(s.tagline),
     ORIGIN: e(o),
     SAMPLE: s.sample ? '' : 'hidden',

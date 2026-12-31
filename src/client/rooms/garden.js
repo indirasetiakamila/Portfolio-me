@@ -8,16 +8,17 @@ import {
   addSideWalls,
   ceilingMaterial,
   roomWallMaterial,
+  hangOnWalls,
+  wallCount,
   wallSlots,
 } from './shell.js';
 import { addTree } from '../scene/furniture.js';
 import { addLeaves, addPlant, addTrailing } from '../scene/plants.js';
 import { addBox, materials, wallMaterial, wallProfile } from '../scene/kit.js';
-import { addPiece } from '../scene/pieces.js';
 
 export function buildGarden(room, items) {
-  const nb = Math.max(2, Math.ceil(items.length / 2));
-  const B = 4.6;
+  const nb = Math.max(2, Math.ceil(wallCount(room, items) / 2));
+  const B = 4.1;
   const H = 3.3;
   room.W = 6.2;
   room.L = nb * B + 2.4;
@@ -38,9 +39,13 @@ export function buildGarden(room, items) {
       return [s * (6.02 + roll() * 0.4 * (1 - down)), H + 0.16 - down * long, z, (-s * Math.PI) / 2];
     });
   }
-  wallSlots(items.length, 6.2, B, -1.2 - B / 2, {
-    max: 4.1,
-  }).forEach((s, i) => addPiece(room, items[i], s));
+  hangOnWalls(
+    room,
+    items,
+    wallSlots(wallCount(room, items), 6.2, B, -1.2 - B / 2, {
+      max: 4.1,
+    }),
+  );
   for (let i = 0; i <= nb; i++) {
     for (const s of [-1, 1]) {
       const z = -1.2 - i * B + (i ? (i === nb ? 0.1 : 0) : -0.1);

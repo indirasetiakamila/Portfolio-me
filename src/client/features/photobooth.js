@@ -12,7 +12,7 @@ import {
   makeCanvas,
 } from '../lib/canvas.js';
 import { $, escapeHTML } from '../lib/dom.js';
-import { hasOwnerName, museumName } from '../lib/names.js';
+import { hasOwnerName, placeName } from '../lib/names.js';
 import { openPopup } from '../ui/popup.js';
 import { BACKDROPS, paintBackdrop } from './backdrops.js';
 import { changeBackground } from './cutout.js';
@@ -154,10 +154,10 @@ export function openPhotoBooth(shape) {
     shots: [],
     back: 'none',
     cap: (state.visitor
-      ? `${state.visitor} at ${museumName()}`
+      ? `${state.visitor} at ${placeName()}`
       : hasOwnerName()
-        ? `At ${museumName()}`
-        : 'A day at the museum'
+        ? `At ${placeName()}`
+        : 'A day at the space'
     ).slice(0, 34),
     stream: null,
     gone: false,
@@ -181,7 +181,7 @@ export function openPhotoBooth(shape) {
       .map(([k, v]) => `<button data-v="${k}">${v}</button>`)
       .join(
         '',
-      )}</div><label>Words at the bottom<input id="bCap" maxlength="34" value="${escapeHTML(st.cap)}"></label><p class="ex">Your photos stay on this device. The museum does not keep them.</p></div></div>`,
+      )}</div><label>Words at the bottom<input id="bCap" maxlength="34" value="${escapeHTML(st.cap)}"></label><p class="ex">Your photos stay on this device. Nothing is uploaded.</p></div></div>`,
     'booths',
     stop,
   );
@@ -474,7 +474,7 @@ export function frameThumbnail(i) {
 
 export async function downloadPhoto(c) {
   const b = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.92));
-  const name = 'museum-photo.jpg';
+  const name = 'photo-booth.jpg';
   const u = URL.createObjectURL(b);
   const a = document.createElement('a');
   a.href = u;

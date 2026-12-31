@@ -9,16 +9,17 @@ import {
   ceilingMaterial,
   ribGeometry,
   roomWallMaterial,
+  hangOnWalls,
+  wallCount,
   wallSlots,
 } from './shell.js';
 import { addBench } from '../scene/furniture.js';
 import { addPlant } from '../scene/plants.js';
 import { addBox, addMesh, materials, wallProfile } from '../scene/kit.js';
-import { addPiece } from '../scene/pieces.js';
 
 export function buildGallery(room, items) {
-  const nb = Math.max(2, Math.ceil(items.length / 2));
-  const B = 4.2;
+  const nb = Math.max(2, Math.ceil(wallCount(room, items) / 2));
+  const B = 3.6;
   const H = 3.5;
   const RY = 2.7;
   room.W = 5;
@@ -42,7 +43,7 @@ export function buildGallery(room, items) {
     addBox(2.9, 0.05, 0.05, c, 0, H + RY - 0.1, z, 1);
   }
   addLightBeams(room, 6, 1.3, 2.1);
-  wallSlots(items.length, 5, B, -1 - B / 2).forEach((s, i) => addPiece(room, items[i], s));
+  hangOnWalls(room, items, wallSlots(wallCount(room, items), 5, B, -1 - B / 2));
   for (let i = 1; i < nb; i++) {
     addBench(room, 0, -1 - i * B);
   }

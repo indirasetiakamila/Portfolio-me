@@ -1,7 +1,7 @@
 // The edit panel for the owner: rooms, pieces, books and films.
 
 import { state } from '../state.js';
-import { LAYOUTS, layoutIcon } from '../config/layouts.js';
+import { framesPerWall, LAYOUTS, layoutIcon } from '../config/layouts.js';
 import { PALETTES, WALLS } from '../config/palettes.js';
 import { request, saveMuseum } from './account.js';
 import { hasStory, plainText } from './blocks.js';
@@ -193,7 +193,7 @@ export function renderEditor() {
     };
   }
   if (editing.v === 'home') {
-    h = `<h2>Edit your museum</h2>${state.olderDraft ? '<p class="todo">You have older unsaved changes on this device.</p><div class="line" style="margin:10px 0 20px"><button class="btn" data-a="loadDraft">Load them</button><button class="btn alt" data-a="dropDraft">Delete them</button></div>' : ''}${textField('owner', 'Your name or museum name', hasOwnerName() ? state.content.owner : '', 'maxlength="40" placeholder="Visitors see this at the door and on the wall"')}${textField('tagline', 'Line under the name', state.content.tagline, 'maxlength="80"')}
+    h = `<h2>Edit your space</h2>${state.olderDraft ? '<p class="todo">You have older unsaved changes on this device.</p><div class="line" style="margin:10px 0 20px"><button class="btn" data-a="loadDraft">Load them</button><button class="btn alt" data-a="dropDraft">Delete them</button></div>' : ''}${textField('owner', 'Your name or the name of your space', hasOwnerName() ? state.content.owner : '', 'maxlength="40" placeholder="Visitors see this at the door and on the wall"')}${textField('tagline', 'Line under the name', state.content.tagline, 'maxlength="80"')}
   <h3>Rooms</h3>${floorPlanSVG(-1)}${state.content.rooms.map((q, i) => `<div class="row"><button data-a="room" data-id="${q.id}"><b>${i + 1}. ${escapeHTML(q.name)}</b><small>${LAYOUTS[q.layout]?.name}, ${q.items.length} ${q.items.length === 1 ? 'piece' : 'pieces'}</small></button>${moveButtons('r', i, state.content.rooms.length)}</div>`).join('')}<div class="line"><button class="btn" data-a="addRoom" ${state.content.rooms.length >= 16 ? 'disabled' : ''}>Add a room</button></div>
   <h3>Bookshelf</h3>${(state.content.books || []).map((q, i) => `<div class="row"><button data-a="book" data-id="${q.id}"><b>${escapeHTML(q.title || 'Untitled')}</b><small>${escapeHTML([q.author, q.rating ? q.rating + ' out of 5' : ''].filter(Boolean).join(', '))}</small></button>${moveButtons('b', i, state.content.books.length)}</div>`).join('') || '<p class="ex">No books yet.</p>'}${state.content.rooms.some((q) => q.layout === 'lounge') ? '' : '<p class="ex">The shelves stand in a Reading lounge. Add one so visitors can find your books.</p>'}<div class="line"><button class="btn" data-a="addBook" ${(state.content.books || []).length >= 120 ? 'disabled' : ''}>Add a book</button></div>
   <h3>Films</h3>${
@@ -252,6 +252,11 @@ export function renderEditor() {
         `<button data-a="wall" data-id="${k}" aria-pressed="${k === r.wall}"><span class="sw"><i style="background:${PALETTES[state.content.palette][c]}"></i></span>${n}</button>`,
     )
     .join('')}</div>
+  ${
+    r.layout === 'shop'
+      ? ''
+      : `<label>Frames on each side wall<select id="f-perWall" data-c="perWall">${[0, 2, 3, 4, 5].map((n) => `<option value="${n}" ${framesPerWall(r) === n ? 'selected' : ''}>${n || 'Only what I add'}</option>`).join('')}</select></label><p class="ex">Your own work hangs first. Free places get an art print until you add more. With more works than places, the room simply grows.</p>`
+  }
   <h3>In this room</h3>${r.items.map((q, i) => `<div class="row"><button data-a="item" data-id="${q.id}"><b>${escapeHTML(q.title || 'Untitled')}</b><small>${q.type === 'object' ? 'On a stand' : 'On the wall'}${q.price ? ', ' + escapeHTML(q.price) : ''}</small></button>${moveButtons('i', i, r.items.length)}</div>`).join('') || '<p>Empty for now.</p>'}
   <div class="line"><button class="btn" data-a="addPic" ${r.items.length >= 20 ? 'disabled' : ''}>Add a picture</button><button class="btn" data-a="addObj" ${r.items.length >= 20 ? 'disabled' : ''}>Add a product</button></div><div class="line" style="margin-top:34px"><button class="btn alt" data-a="delRoom" ${state.content.rooms.length < 2 ? 'disabled' : ''}>Delete this room</button></div>`;
   } else {
@@ -554,6 +559,7 @@ export function setupEditor() {
       },
       lay: () => {
         r.layout = id;
+        delete r.perWall; // every layout has its own best number
         rebuildNow();
       },
       wall: () => {
@@ -826,6 +832,9 @@ export function setupEditor() {
     } else if (t.dataset.c === 'sample') {
       state.content.sample = t.checked;
       markChanged(false);
+    } else if (t.dataset.c === 'perWall') {
+      r.perWall = +t.value;
+      rebuildNow();
     } else if (t.dataset.c === 'from') {
       pinDirections();
       r.from = t.value;

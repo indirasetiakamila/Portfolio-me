@@ -3,14 +3,14 @@
 import * as THREE from 'three';
 import { state } from '../state.js';
 import { PALETTES, WALLS } from '../config/palettes.js';
-import { addEndWalls, addFloor, ceilingMaterial, roomWallMaterial } from './shell.js';
+import { addEndWalls, addFloor, ceilingMaterial, hangOnWalls, roomWallMaterial, wallCount } from './shell.js';
 import { WALL_THICKNESS } from '../scene/constants.js';
 import { addTree } from '../scene/furniture.js';
 import { addMesh, materials, standardMaterial, wallMaterial, wallProfile } from '../scene/kit.js';
-import { addPiece } from '../scene/pieces.js';
 
 export function buildRotunda(room, items) {
-  const side = Math.max(1, Math.ceil(items.length / 2));
+  const total = wallCount(room, items);
+  const side = Math.max(1, Math.ceil(total / 2));
   const H = 4.2;
   let Q = 5.4;
   let al;
@@ -89,21 +89,22 @@ export function buildRotunda(room, items) {
     const m = addMesh(new THREE.RingGeometry(a, b, 80), materials.metal, 0, 0.008, zc, 2);
     m.rotation.x = -Math.PI / 2;
   }
-  items.forEach((d, i) => {
+  const places = [...Array(total)].map((_, i) => {
     const s = i % 2 ? 1 : -1;
     const k = i >> 1;
-    const m = s < 0 ? Math.ceil(items.length / 2) : items.length >> 1;
+    const m = s < 0 ? Math.ceil(total / 2) : total >> 1;
     const arc = Math.PI - 2 * al;
     const a = al + (arc * (k + 0.5)) / m;
     const x = s * Math.sin(a) * (Q - 0.16);
     const z = zc + Math.cos(a) * (Q - 0.16);
-    addPiece(room, d, {
+    return {
       x,
       z,
       ry: Math.atan2(-x, zc - z),
       max: Q - 0.4,
       off: 0.5,
-    });
+    };
   });
+  hangOnWalls(room, items, places);
   addTree(room, 0, zc, 0, true);
 }

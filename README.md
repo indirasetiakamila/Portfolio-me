@@ -1,6 +1,6 @@
-# Museum portfolio
+# Space portfolio
 
-Museum 3D yang bisa dijelajahi di browser: galeri project, rak buku, toko, kafe, bioskop, photo booth, dan kamar mandi yang bisa dipakai. Pemilik mengatur isinya sendiri di `/kelola`.
+Ruang 3D yang bisa dijelajahi di browser: galeri project, rak buku, toko, kafe, bioskop, photo booth, dan kamar mandi yang bisa dipakai. Pemilik mengatur isinya sendiri di `/kelola`.
 
 ## Teknologi
 

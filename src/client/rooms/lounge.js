@@ -6,15 +6,16 @@ import {
   addSideWalls,
   ceilingMaterial,
   roomWallMaterial,
+  hangOnWalls,
+  wallCount,
   wallSlots,
 } from './shell.js';
 import { addBookcase, addPendantLamp, addSofa } from '../scene/furniture.js';
 import { addPlant } from '../scene/plants.js';
 import { addBox, addCylinder, materials, wallMaterial, wallProfile } from '../scene/kit.js';
-import { addPiece } from '../scene/pieces.js';
 
 export function buildLounge(room, items) {
-  const nb = Math.max(2, Math.ceil(items.length / 2));
+  const nb = Math.max(2, Math.ceil(wallCount(room, items) / 2));
   const B = 4.3;
   const H = 4.05;
   room.W = 4.7;
@@ -37,10 +38,14 @@ export function buildLounge(room, items) {
     addBox(0.05, 0.94, room.L - 0.5, materials.wood, s * 4.67, 0.47, -room.L / 2);
     addBox(0.1, 0.05, room.L - 0.5, materials.wood, s * 4.65, 0.95, -room.L / 2);
   }
-  wallSlots(items.length, 4.66, B, -1 - B / 2, {
-    y: 1.98,
-    max: 6.8,
-  }).forEach((s, i) => addPiece(room, items[i], s));
+  hangOnWalls(
+    room,
+    items,
+    wallSlots(wallCount(room, items), 4.66, B, -1 - B / 2, {
+      y: 1.98,
+      max: 6.8,
+    }),
+  );
   for (let i = 0; i <= nb; i++) {
     for (const s of [-1, 1]) {
       const z = -1 - i * B + (i ? (i === nb ? 0.12 : 0) : -0.12);

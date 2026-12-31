@@ -7,6 +7,8 @@ import { SANS_FONT, drawText, fillRect, makeCanvas } from '../lib/canvas.js';
 import { DIRECTIONS } from '../museum/floorplan.js';
 import { WALL_THICKNESS } from '../scene/constants.js';
 import { hasOwnerName, museumName } from '../lib/names.js';
+import { framesPerWall } from '../config/layouts.js';
+import { addPrint } from '../scene/prints.js';
 import { addPlant } from '../scene/plants.js';
 import {
   addArchTrim,
@@ -215,6 +217,15 @@ export function wallSlots(n, W, bay, z0, o = {}) {
   });
 }
 
+/** Works first, then art prints until both walls have the number of frames the room asks for. */
+export function wallCount(room, items) {
+  return Math.max(items.length, 2 * framesPerWall(room.d));
+}
+
+export function hangOnWalls(room, items, places) {
+  places.forEach((s, i) => (items[i] ? addPiece(room, items[i], s) : addPrint(s, i + room.i * 3)));
+}
+
 export function addFloor(room, m, rep = 2.94) {
   const w = room.W * 2 + 0.6;
   const g = new THREE.PlaneGeometry(w, room.L);
@@ -276,7 +287,7 @@ export function prepareMaterials() {
 /* plain room with a flat ceiling: first the special part (Z metres), then walls for pictures */
 export function buildFlatRoom(room, items, W, Z, H, o = {}) {
   prepareMaterials();
-  const nb = Math.ceil(items.length / 2);
+  const nb = Math.ceil(wallCount(room, items) / 2);
   const B = 4.2;
   room.W = W;
   room.L = Z + (nb ? nb * B + 0.9 : 0.5);
@@ -294,7 +305,7 @@ export function buildFlatRoom(room, items, W, Z, H, o = {}) {
       addBox(0.08, 0.1, room.L - 2.4, materials.wood, s * 0.88, H - 0.05, -room.L / 2, 2);
     }
   }
-  wallSlots(items.length, W, B, -Z - B / 2).forEach((s, i) => addPiece(room, items[i], s));
+  hangOnWalls(room, items, wallSlots(wallCount(room, items), W, B, -Z - B / 2));
   if (room.leaf) {
     addPlant(room, 0, -room.L + 0.75, 1.2);
   }

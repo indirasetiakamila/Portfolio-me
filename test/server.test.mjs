@@ -153,6 +153,8 @@ M.films = [
     rating: 9,
   },
 ];
+M.rooms[0].perWall = 99;
+M.rooms[1].perWall = 0;
 const s = await J('/api/museum', { c, method: 'PUT', data: { base: M.rev, museum: M } });
 t('simpan', s.s === 200, JSON.stringify(s.b));
 const N = await read();
@@ -192,6 +194,7 @@ t('nama aman di HTML', !(await (await f('/')).text()).includes('Tes </script>'))
 const script = /src="(\/assets\/[^"]+\.js)"/.exec(await (await f('/')).text())?.[1];
 t('berkas', script && (await f(script)).ok && (await f('/kelola')).ok);
 t('CSP', /script-src 'self'/.test((await f('/')).headers.get('content-security-policy')));
+t('bingkai per tembok', N.rooms[0].perWall === 5 && N.rooms[1].perWall === 0 && !('perWall' in N.rooms[2]));
 t('deskripsi film', N.films[0].text === 'Tentang hujan' && N.social === true);
 // pengunjung yang sedang ada di museum
 const masuk = (origin) =>

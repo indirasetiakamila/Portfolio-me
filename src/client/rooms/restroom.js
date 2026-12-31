@@ -119,7 +119,7 @@ export function addToilet(room, x, z, ry) {
         restroomVisit.did = true;
         restroomVisit.flushed = restroomVisit.washed = false;
         showToast(
-          ['Plop. Well done.', 'Plop. A masterpiece.', 'Plop. The museum is proud of you.'][
+          ['Plop. Well done.', 'Plop. A masterpiece.', 'Plop. The whole building is proud of you.'][
             (Math.random() * 3) | 0
           ],
         );

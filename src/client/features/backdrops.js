@@ -56,7 +56,7 @@ function arch(g, color, x, bottom, half, spring) {
 const back = (id, name, draw) => ({ id, name, draw });
 
 export const BACKDROPS = [
-  back('museum', 'Museum', (g, w, h) => {
+  back('arches', 'Arches', (g, w, h) => {
     wash(g, w, h, '#7a2527', '#5b1a1e', '#3f1014');
     for (const x of [0.16, 0.5, 0.84]) {
       arch(g, '#efd3b8', x * w, h, w * 0.125, h * 0.36);
