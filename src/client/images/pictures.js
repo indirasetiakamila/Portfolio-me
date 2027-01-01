@@ -1,5 +1,6 @@
 // Turns a piece into a picture: an uploaded photo, a sample drawing or a fan of covers for a bundle.
 
+import { markText, signPicture } from '../features/guard.js';
 import { bundleItems } from '../features/shop.js';
 import { ART, drawPoster } from './artwork.js';
 import { canvasToURL, fillCircle, fillRect, loadImage, makeCanvas } from '../lib/canvas.js';
@@ -29,6 +30,7 @@ export function picture(it) {
     it.type,
     it.image,
     it.art,
+    it.image ? markText() : '',
     it.image || it.art ? '' : it.title,
     ...bun.map((b) => b.id + b.image + b.art),
   ].join('|');
@@ -66,16 +68,13 @@ export function picture(it) {
                 i.width * s,
                 i.height * s,
               );
+              signPicture(q, c.width, c.height);
             } else {
               const s = Math.min(1, 1280 / Math.max(i.width, i.height));
               p.a = i.width / i.height;
-              draw(Math.round(i.width * s), Math.round(i.height * s)).drawImage(
-                i,
-                0,
-                0,
-                p.c.width,
-                p.c.height,
-              );
+              const q = draw(Math.round(i.width * s), Math.round(i.height * s));
+              q.drawImage(i, 0, 0, p.c.width, p.c.height);
+              signPicture(q, p.c.width, p.c.height);
             }
           })
           .catch(() => {})

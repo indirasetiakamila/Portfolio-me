@@ -236,6 +236,7 @@ const clean = (b) => ({
   tagline: str(b.tagline, 80),
   sample: !!b.sample,
   social: b.social !== false,
+  guard: b.guard !== false,
   palette: oneOf(b.palette, ['oxblood', 'wine', 'blush']),
   rooms: arr(b.rooms)
     .slice(0, 16)
@@ -340,6 +341,11 @@ async function upload(req, env) {
   return json({ id: i });
 }
 async function media(req, env, ctx, i) {
+  // foto hanya untuk ditampilkan di halaman ini: bukan dibuka langsung, bukan dipasang di situs lain
+  const tujuan = req.headers.get('sec-fetch-dest'),
+    asal = req.headers.get('sec-fetch-site');
+  if ((tujuan && tujuan !== 'image' && tujuan !== 'empty') || asal === 'cross-site')
+    throw new Err(403, 'This photo can only be seen in the space.');
   const c = caches.default,
     k = new Request(new URL('/media/' + i, req.url)),
     hit = await c.match(k);
@@ -351,7 +357,9 @@ async function media(req, env, ctx, i) {
     headers: {
       'content-type': type,
       'cache-control': 'public, max-age=31536000, immutable',
+      vary: 'Sec-Fetch-Dest, Sec-Fetch-Site',
       'x-content-type-options': 'nosniff',
+      'cross-origin-resource-policy': 'same-origin',
       'content-security-policy': "default-src 'none'",
     },
   });

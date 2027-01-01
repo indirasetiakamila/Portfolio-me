@@ -2437,3 +2437,35 @@ button {
   top: 0;
   z-index: 1;
 }
+
+/* ----- photo protection ----- */
+.guard img,
+.guard #view {
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.guard .shots button,
+.guard .gal button,
+.guard .ph {
+  position: relative;
+}
+.guard #zoom::after,
+.guard .shots button::after,
+.guard .gal button::after,
+.guard .prose figure[data-src]::after,
+.guard #read .ph::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--mark) center;
+  pointer-events: none;
+}
+.guard #wPage figure::after {
+  display: none;
+}
+@media print {
+  .guard body > * {
+    display: none !important;
+  }
+}

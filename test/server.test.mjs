@@ -108,6 +108,13 @@ t('unggah foto', up.s === 200, JSON.stringify(up.b));
 t('bukan foto', (await J('/api/media', { c, raw: '<svg onload=alert(1)>' })).s === 415);
 const g = await f('/media/' + up.b.id);
 t('foto tampil untuk tamu', g.status === 200 && g.headers.get('content-type') === 'image/jpeg');
+const buka = async (h) => (await fetch(B + '/media/' + up.b.id, { headers: h })).status;
+t(
+  'foto tidak bisa dibuka langsung atau dari situs lain',
+  (await buka({ 'sec-fetch-dest': 'document' })) === 403 &&
+    (await buka({ 'sec-fetch-dest': 'image', 'sec-fetch-site': 'cross-site' })) === 403 &&
+    (await buka({ 'sec-fetch-dest': 'image', 'sec-fetch-site': 'same-origin' })) === 200,
+);
 M.owner = 'Tes </script><b>';
 M.rooms.push({
   id: 'baru',

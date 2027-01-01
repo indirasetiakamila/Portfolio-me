@@ -3,6 +3,7 @@
 import './style.css';
 import { setupBookshelf } from './features/bookshelf.js';
 import { companions, setupCompany } from './features/company.js';
+import { setupGuard } from './features/guard.js';
 import { setupReader } from './features/reader.js';
 import { setupLightbox } from './features/lightbox.js';
 import { setupActions } from './ui/actions.js';
@@ -36,6 +37,7 @@ setupWriter();
 setupEntrance();
 setupInput();
 setupCompany();
+setupGuard();
 
 async function startMuseum() {
   // Signs in the rooms are drawn with these fonts, so give them a moment to arrive.

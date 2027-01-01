@@ -3,6 +3,7 @@
 import { state } from '../state.js';
 import { $ } from '../lib/dom.js';
 import { introduce, joinCompany } from '../features/company.js';
+import { updateGuard } from '../features/guard.js';
 import { museumName } from '../lib/names.js';
 import { glideTo, updateStatus } from '../museum/movement.js';
 import { askWhereFirst } from './map.js';
@@ -11,6 +12,7 @@ import { updateControls } from './panels.js';
 export function updateDoor() {
   $('owner').textContent = $('brand').textContent = museumName();
   document.title = museumName();
+  updateGuard();
   $('seen').hidden = state.content.social === false;
   $('tagline').textContent = state.content.tagline;
   $('sample').hidden = !state.content.sample;

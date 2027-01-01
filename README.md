@@ -79,6 +79,10 @@ test/                 tes server
 
 Kunci jangan ditulis di kode atau dikirim lewat chat. Jangan pernah mengisi `DEV` di Cloudflare, itu khusus komputer.
 
+## Perlindungan foto
+
+Pengunjung tidak bisa menyimpan, menyeret, mencetak, atau membuka foto langsung lewat alamatnya, dan foto besar diberi nama pemilik. Screenshot tidak bisa dicegah oleh website mana pun. Bisa dimatikan di `/kelola` (“Protect my photos”).
+
 ## Privasi
 
 Selama ada di museum, nama yang diketik pengunjung, tampilan karakter, dan posisinya terlihat oleh pengunjung lain. Tidak ada yang disimpan dan tidak ada chat. Fitur ini bisa dimatikan di `/kelola` (“Let visitors see each other walk around”). Ganti latar di photo booth berjalan di perangkat pengunjung, fotonya tidak dikirim ke mana pun.
